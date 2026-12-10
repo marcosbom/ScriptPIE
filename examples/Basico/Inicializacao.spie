@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Const Baud As Long = 115200\nPublic NomePorta As String\nPublic Porta As New Serial\nPublic Total As Long = 10\n\nFor Each Nome As String In Serial.Ports()\n    Debug.Print(Nome & \" - \" & Serial.PortDescription(Nome))\n    If Nome = \"COM8\" Then NomePorta = Nome\nNext Nome\n\n// O exemplo apenas enumera. Para abrir, confirme a COM desejada e descomente:\n// If Len(NomePorta) > 0 Then Porta.Open(NomePorta, Baud)\n",
+  "loop": "Static Ciclos As Long\nCiclos++\nSomar()\n",
+  "functions": "Sub Somar()\n    Total++\nEnd Sub\n",
+  "watch": ["NomePorta", "Porta", "Baud", "Ciclos", "Total"]
+}

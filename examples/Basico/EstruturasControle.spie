@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Exemplo sem saídas de teclado/mouse. Observe o Watch.\nStatic Ciclos As Long\nStatic Seletor As Long = 3\nStatic Categoria As String\nStatic Indice As Long\nStatic TotalFor As Long\nStatic IteracoesDo As Long\nStatic ZeroIteracoes As Long\nStatic UmaIteracao As Long\nCiclos++\nCategoria = Classificar(Seletor)\n\nTotalFor = 0\nFor Indice = 1 To 10\n    If Indice > 4 Then Exit For\n    TotalFor = TotalFor + Indice\nNext Indice\n// TotalFor = 10; Indice = 5, sem incremento depois de Exit For.\n\nIteracoesDo = 0\nDo Until IteracoesDo >= 3\n    IteracoesDo++\nLoop\n\nDo Until True : ZeroIteracoes++ : Loop\nUmaIteracao = 0\nDo : UmaIteracao++ : Loop Until True\n",
+  "functions": "Function Classificar(ByVal Valor As Long) As String\n    Select Case Valor\n        Case 0, 1\n            Return \"zero ou um\"\n        Case 2 To 5\n            Return \"entre dois e cinco\"\n        Case Is >= 10\n            Return \"dez ou mais\"\n        Case Else\n            Do\n                Classificar = \"outro valor\"\n                Exit Do\n            Loop\n            Exit Function\n    End Select\nEnd Function\n",
+  "watch": ["Ciclos", "Seletor", "Categoria", "TotalFor", "Indice", "IteracoesDo", "ZeroIteracoes", "UmaIteracao", "System.Cycle"]
+}

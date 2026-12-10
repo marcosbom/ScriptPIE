@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Exemplo sem saídas de teclado/mouse. Observe o Watch.\nOption String Code ANSI\nStatic A As Byte = 170\nStatic B As Byte = 204\nStatic Intersecao As Byte\nStatic Uniao As Byte\nStatic Diferenca As Byte\nStatic Invertido As Byte\nStatic Numero As Long\nStatic Quociente As Long\nStatic Resto As Long\nStatic Real As Double\nStatic Habilitado As Boolean\nStatic Texto As String\n\nIntersecao = A And B\nUniao = A Or B\nDiferenca = A Xor B\nInvertido = Not A\nNumero = 1 << 40\nSomar(Numero)\nQuociente = -9 / 2\nResto = -9 Mod 2\nReal = (Double)9 / (Double)2\nHabilitado = (Numero <> 0) And (True Xor False)\nTexto = \"ação: \" & (String)Quociente & \", \" & (String)Real\n",
+  "functions": "// Long tem 64 bits; Integer tem 32 bits. ByRef exige o mesmo tipo.\nSub Somar(valor As Long)\n    valor++\nEnd Sub\n",
+  "watch": ["Intersecao", "Uniao", "Diferenca", "Invertido", "Numero", "Quociente", "Resto", "Real", "Habilitado", "Texto"]
+}

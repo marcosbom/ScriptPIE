@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Observe os resultados no Watch. Este exemplo não gera saídas.\nStatic Fonte As Long\nStatic Esquerda As Long\nStatic Direita As Long\nStatic Sinal As Integer\nStatic Aritmetico As Integer\nStatic SemSinal As Byte\nStatic Logico As Byte\nStatic Descarte As Byte\nStatic BitSinal As Long\n\nFonte = 3\nEsquerda = Fonte << 2\nDireita = Esquerda >> 1\nSinal = -8\nAritmetico = Sinal >> 2\nSemSinal = 128\nLogico = SemSinal >> 1\nDescarte = SemSinal << 1\nBitSinal = 1\nBitSinal = BitSinal << 63\n",
+  "functions": "// << e >> também aceitam parâmetros e retornos inteiros de funções.\n",
+  "watch": ["Esquerda", "Direita", "Aritmetico", "Logico", "Descarte", "BitSinal"]
+}

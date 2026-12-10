@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "Static Valor As Long = 0\nStatic Categoria As String\nCategoria = Classificar(Valor)\n",
+  "functions": "Function Classificar(ByVal N As Long) As String\n    If N < 0 Then\n        Return \"negativo\"\n    ElseIf N = 0 Then\n        Return \"zero\"\n    ElseIf N < 10 Then\n        Return \"positivo de um digito\"\n    Else\n        Return \"dez ou mais\"\n    End If\nEnd Function\n",
+  "watch": ["Valor", "Categoria"]
+}

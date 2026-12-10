@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Use Ctrl+Shift+F ou saia de cada linha para ver a formatação.\n    Static   MeuValor   as   long\n    Static Texto as string=\"if  ,  x++  NÃO ALTERAR\"\n\n    MEUVALOR=(Long)(abs ( - 2 )+1)\n    if keyboard.a then MEUVALOR ++\n\n/* Comentário: if   THEN , x++  preservado. */\n",
+  "functions": "// O case dos nomes é obtido das declarações, inclusive entre as abas.\n",
+  "watch": ["MeuValor", "Texto", "Keyboard.A"]
+}
