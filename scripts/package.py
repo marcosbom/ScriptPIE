@@ -99,7 +99,7 @@ if not options.dev:
     for path in (ROOT/'examples').rglob('*.spi'):
         if not (TARGET/'Include'/path.name).exists():copy(path,Path('Include')/path.name)
     if (ROOT/'docs').exists():shutil.copytree(ROOT/'docs',TARGET/'docs',dirs_exist_ok=True)
-    copy(ROOT/'IDE ScriptPIE em execução.png','docs/layout-reference.png')
+    copy(ROOT/'docs/layout-reference.png','docs/layout-reference.png')
     copy(options.verification,'docs/verification.json')
     (TARGET/'data').mkdir(exist_ok=True)
     manifest={str(p.relative_to(TARGET)):hashlib.sha256(p.read_bytes()).hexdigest() for p in TARGET.rglob('*') if p.is_file() and 'data' not in p.relative_to(TARGET).parts and p.name!='SHA256.json'}

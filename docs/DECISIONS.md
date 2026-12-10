@@ -174,7 +174,7 @@ Editor, ajuda, Watch por variáveis do exemplo e diagnósticos integrados acompa
 
 Primeira entrega para Windows: entradas físicas de teclado, mouse e controles conectados ao computador; saídas de teclado/mouse por software. Backends de hardware, Raw HID e Raspberry Pi serão tratados posteriormente.
 
-A imagem `IDE ScriptPIE em execução.png`, na raiz do projeto, é a referência principal de layout e identidade visual. A tela da DELL está em 1440×900; painéis são redimensionáveis para preservar legibilidade e o espaço do editor.
+A imagem `docs/layout-reference.png`, é a referência principal de layout e identidade visual. A tela da DELL está em 1440×900; painéis são redimensionáveis para preservar legibilidade e o espaço do editor.
 
 ## Semântica confirmada pelo autor
 
@@ -302,7 +302,7 @@ A unificação Integer/Long de cálculo não define o layout de futuras estrutur
 
 O formato de projeto `.spie`, as conversões numéricas, os nomes/slots e a normalização dos controles estão documentados no README como convenções do protótipo. Não representam aprovação definitiva de todos os itens em aberto da especificação inicial.
 
-A documentação inicial `scriptpie_spec.md` continua preservada como referência de visão e evolução da linguagem.
+A documentação inicial `docs/archive/scriptpie_spec.md` continua preservada como referência de visão e evolução da linguagem.
 
 ## 15/11/2026 — Regex instanciável e escrita indexada String
 
