@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public TemTexto As Boolean\nPublic Texto As String\nPublic Salvou As Boolean\nDebug.Print(\"R: ler texto; T: copiar exemplo; P: salvar imagem; C: limpar\")\n",
+  "loop": "If Pressed(Keyboard.R) Then\n    TemTexto = Clipboard.GetFormat(vbCFText)\n    Texto = Clipboard.GetText()\nEnd If\nIf Pressed(Keyboard.T) Then Clipboard.SetText(\"Olá do ScriptPIE\")\nIf Pressed(Keyboard.P) And Files.AppPath <> \"\" Then\n    Salvou = Clipboard.SavePicture(Files.AppPath & \"clipboard.png\")\nEnd If\nIf Pressed(Keyboard.C) Then Clipboard.Clear()\n",
+  "functions": "",
+  "watch": ["TemTexto", "Texto", "Salvou"]
+}

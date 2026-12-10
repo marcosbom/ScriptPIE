@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Matemática e transformações sem histórico. Sem saídas físicas.\n// Funções trigonométricas e angulares usam radianos.\nConst Angulo As Double = PI / 6\nStatic Seno As Double = Sin(Angulo)\nStatic Cosseno As Double = Cos(Angulo)\nStatic Direcao As Double = Degrees(Atan2(1, -1))\nStatic Magnitude As Double = Hypot(3, 4)\nStatic Raiz As Double = Sqrt(9)\nStatic Potencia As Double = Pow(2, 3)\nStatic ArredondadoPositivo As Long = (Long)Round(2.5)\nStatic ArredondadoNegativo As Long = (Long)Round(-2.5)\nStatic Piso As Double = Floor(-1.2)\nStatic Teto As Double = Ceil(-1.2)\nStatic Truncado As Double = Trunc(-1.9)\n\n// Map limita por padrão; False permite extrapolar.\nStatic Centro As Double = Map(512, 0, 1024, -1, 1)\nStatic Limitado As Double = Map(150, 0, 100, -1, 1)\nStatic Extrapolado As Double = Map(150, 0, 100, -1, 1, False)\nStatic Fracao As Double = Map(1, 0, 3, 0, 1)\nStatic Interpolado As Double = Lerp(10, 20, 0.25)\n\n// Wrap inclui o mínimo e exclui o máximo.\nStatic Circular As Double = Wrap(-10, 0, 360)\nStatic Normalizado As Double = Degrees(WrapAngle(PI))\nStatic Diferenca As Double = Degrees(AngleDelta(Radians(179), Radians(-179)))\n\n// Onda de 1 Hz, calculada a partir do relógio do ciclo.\nStatic Onda As Double\nOnda = Sin(System.Elapsed * TWO_PI)\n",
+  "functions": "// PI, HALF_PI, TWO_PI, DEG_TO_RAD, RAD_TO_DEG e EULER são Double.\n// Atan2 recebe (y, x); AngleDelta recebe (origem, destino).\n",
+  "watch": ["PI", "Angulo", "Seno", "Cosseno", "Direcao", "Magnitude", "Raiz", "Potencia", "ArredondadoPositivo", "ArredondadoNegativo", "Piso", "Teto", "Truncado", "Centro", "Limitado", "Extrapolado", "Fracao", "Interpolado", "Circular", "Normalizado", "Diferenca", "Onda"]
+}

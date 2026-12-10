@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "Dim Resultado As Long = FatorialDe(5)\n",
+  "functions": "// Fatorial(n) — exemplo clássico de recursividade no VB6.\nPrivate Function Fatorial(ByVal n As Integer) As Long\n    If n <= 1 Then\n        Fatorial = 1\n    Else\n        Fatorial = (Long)n * Fatorial(n - 1)\n    End If\nEnd Function\n\n// Calcula o fatorial de um inteiro não negativo. Exemplo: FatorialDe(5) = 120.\nPublic Function FatorialDe(ByVal n As Integer) As Long\n    Return Fatorial(n)\nEnd Function\n",
+  "watch": ["Resultado"]
+}

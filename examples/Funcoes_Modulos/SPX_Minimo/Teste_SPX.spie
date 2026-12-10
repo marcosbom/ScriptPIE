@@ -1,0 +1,15 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "#Library \"FunNovas.spx\"\nPublic Resultado As Long = Calcular(41)\nPublic Resultado64 As Long = Calcular(4294967296)\nDebug.Print(Resultado)\n",
+  "loop": "\nDim A As New ContadorNativo\nDim B As New ContadorNativo\nA.Somar(20)\nA.Somar(22)\nB.Somar(7)\nDim Primeiro As Long = A.Valor()\nDim Segundo As Long = B.Valor()\nAnotar(Primeiro + Segundo)\nDim Total As Long = UltimaAnotacao()\n",
+  "functions": "",
+  "watch": [
+    "Resultado",
+    "Resultado64",
+    "Primeiro",
+    "Segundo",
+    "Total"
+  ]
+}

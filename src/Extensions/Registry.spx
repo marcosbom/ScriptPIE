@@ -1,0 +1,16 @@
+SPX/1
+Binary "registry.dll"
+StringCode SizedUnicode
+
+// Leitura e escrita de REG_SZ e REG_DWORD no Registro do Windows.
+Module Registry
+    Function GetString(ByVal Key As String, ByVal Name As String, Optional ByVal DefaultValue As String = "", Optional ByVal View As Long = 0) As String Alias "registry_get_string"
+    Function GetDword(ByVal Key As String, ByVal Name As String, Optional ByVal DefaultValue As Long = 0, Optional ByVal View As Long = 0) As Long Alias "registry_get_dword"
+    Function GetOrCreateString(ByVal Key As String, ByVal Name As String, ByVal DefaultValue As String, Optional ByVal View As Long = 0) As String Alias "registry_create_string"
+    Function GetOrCreateDword(ByVal Key As String, ByVal Name As String, ByVal DefaultValue As Long, Optional ByVal View As Long = 0) As Long Alias "registry_create_dword"
+    Function SetString(ByVal Key As String, ByVal Name As String, ByVal Value As String, Optional ByVal View As Long = 0) As Boolean Alias "registry_set_string"
+    Function SetDword(ByVal Key As String, ByVal Name As String, ByVal Value As Long, Optional ByVal View As Long = 0) As Boolean Alias "registry_set_dword"
+    Function KeyExists(ByVal Key As String, Optional ByVal View As Long = 0) As Boolean Alias "registry_key_exists"
+    Function ValueExists(ByVal Key As String, ByVal Name As String, Optional ByVal View As Long = 0) As Boolean Alias "registry_value_exists"
+    Function DeleteValue(ByVal Key As String, ByVal Name As String, Optional ByVal View As Long = 0) As Boolean Alias "registry_delete_value"
+End Module

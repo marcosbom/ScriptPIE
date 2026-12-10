@@ -1,0 +1,21 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nSystem.FPS = 100\nStatic Puro As Double = (Double)\"-123.45\"\nStatic Preciso As Long = (Long)\"9007199254740993\"\nStatic Inteiro As Integer = (Integer)\"-123.99\"\nStatic Texto As String = \"R$ 5,66\"\nStatic Extraido As Double\nStatic Brasileiro As Double\nStatic Internacional As Double\nStatic Cientifico As Double\nStatic Primeiro As Double\nStatic Ausente As Double\nStatic Codigo As Long\nExtraido = Val(Texto)\nBrasileiro = Val(\"R$ 1.234,56\")\nInternacional = Val(\"$ 1,234.56\")\nCientifico = Val(\"temperatura: -1,25e2 C\")\nPrimeiro = Val(\"lote 12; total 34\")\nAusente = Val(\"sem numero\")\nOn Error Resume Next\nPuro = (Double)Texto\nCodigo = Err.Number\n",
+  "functions": "// Cast exige numero decimal completo com ponto.\n// Val procura o primeiro numero e aceita virgula/ponto e milhares.\n// A falha final e capturada: Codigo=13, Puro continua -123.45 e Texto nao muda.\n",
+  "watch": [
+    "Texto",
+    "Puro",
+    "Preciso",
+    "Inteiro",
+    "Extraido",
+    "Brasileiro",
+    "Internacional",
+    "Cientifico",
+    "Primeiro",
+    "Ausente",
+    "Codigo"
+  ]
+}

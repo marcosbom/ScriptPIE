@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "// Joystick já inicia vinculado ao 1º controle conectado. Use As New Joystick + AttachById/AttachByPath para controles extras.\nDim I As Long\nFor I = 1 To Joystick.Count\n    Debug.Print(\"#\" & (String)I & \": \" & Joystick.DeviceName(I) & \" | Path=\" & Joystick.DevicePath(I))\nNext I\n",
+  "loop": "// VID/PID reconhecem o modelo. Path diferencia interfaces ou coleções.\nDim ModeloBancada As Boolean\nModeloBancada = Joystick.Connected And Joystick.VID = 0x2341 And Joystick.PID = 0x8037\n",
+  "functions": "",
+  "watch": ["Joystick.Count", "Joystick.Attached", "Joystick.Connected", "Joystick.Index", "Joystick.Name", "Joystick.VID", "Joystick.PID", "Joystick.Path", "Joystick.SerialNumber", "Joystick.HasFFB", "ModeloBancada"]
+}

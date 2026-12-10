@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Trecho As String = \"ScriptPIE\"\nPublic Ativa As Long\nPublic TituloAtivo As String\nPublic Encontrada As Long\nPublic Pid As Long\nPublic Qtde As Long\n",
+  "loop": "If Every(0.5) Then\n    Ativa = Windows.Active()\n    TituloAtivo = Windows.Title()\n    Encontrada = Windows.Find(Trecho)\n    If Encontrada <> 0 Then\n        Pid = Windows.ProcessId(Encontrada)\n    Else\n        Pid = 0\n    End If\n    Dim Janelas() As Long\n    Janelas = Windows.FindAll(Trecho)\n    Qtde = Janelas.Length\nEnd If\n",
+  "functions": "",
+  "watch": ["Trecho", "Ativa", "TituloAtivo", "Encontrada", "Pid", "Qtde"]
+}

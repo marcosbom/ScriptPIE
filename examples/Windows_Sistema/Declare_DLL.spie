@@ -1,0 +1,20 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\n// A DLL escreve na propria String. O script trata o comprimento retornado.\nSystem.FPS = 100\nStatic NomeUnicode As String\nStatic Caminho As String\nStatic Capacidade As Integer\nStatic SucessoW As Integer\nStatic TamanhoCaminho As Integer\nStatic Processo As Integer\nStatic ErroNativo As Long\nStatic ErroConsultado As Integer\nStatic NomeReservado As Long\nStatic BytesReservados As Long\nNomeUnicode = Space(63)\nCapacidade = 64\nSucessoW = NomeComputador(NomeUnicode, Capacidade)\nNomeReservado = Len(NomeUnicode) // Continua 63, apesar do novo NUL da DLL.\nNomeUnicode = Left(NomeUnicode, Capacidade) // Tratamento explicito pelo usuario.\nCaminho = Space(259)\nTamanhoCaminho = NomeExecutavel(0, Caminho, 260)\nBytesReservados = LenB(Caminho) // Continua 259 * largura da unidade.\nCaminho = Left(Caminho, TamanhoCaminho)\nProcesso = ProcessoAtual()\nDefinirErro(-2147483647)\nErroNativo = Err.LastDllError\nErroConsultado = ConsultarErro()\n",
+  "functions": "// O padrao declarado coincide com Option String Code Unicode.\nDeclare Unicode Function NomeComputador Lib \"kernel32.dll\" Alias \"GetComputerNameW\" (ByRef Nome As String, ByRef Tamanho As Integer) As Integer\nDeclare Unicode Function NomeExecutavel Lib \"kernel32.dll\" Alias \"GetModuleFileNameW\" (ByVal Modulo As Long, ByRef Caminho As String, ByVal Capacidade As Integer) As Integer\nDeclare Function ProcessoAtual Lib \"kernel32.dll\" Alias \"GetCurrentProcessId\" () As Integer\nDeclare Sub DefinirErro Lib \"kernel32.dll\" Alias \"SetLastError\" (ByVal Codigo As Integer)\nDeclare Function ConsultarErro Lib \"kernel32.dll\" Alias \"GetLastError\" () As Integer\n",
+  "watch": [
+    "NomeUnicode",
+    "Caminho",
+    "SucessoW",
+    "NomeReservado",
+    "BytesReservados",
+    "TamanhoCaminho",
+    "Processo",
+    "ErroNativo",
+    "ErroConsultado",
+    "Err.LastDllError"
+  ]
+}

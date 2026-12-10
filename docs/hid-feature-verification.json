@@ -1,0 +1,42 @@
+{
+  "sessions": [
+    {
+      "name": "hid_features_core",
+      "exit_code": 0,
+      "stdout": "PASS: 209 HID session checks (paths, modes, sizes, whole reports, buffers, IDs, queues, errors and cleanup)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "hid_features_physical",
+      "exit_code": 0,
+      "stdout": "Metadata-capable HID present: yes\r\nBASIC Feature: 256 Set/Get roundtrips, all byte values; modes/IDs/offsets/unchanged buffers passed\r\nBASIC HID echo: 64 reports, 4096 payload bytes, all byte values; exact report boundaries\r\nPhysical disconnect Win32 code: 1167\r\nPhysical HID sizes, modes, queue overflow and close/reopen/cancellation passed\r\nPASS: 1363 Windows HID session checks including physical BASIC I/O\r\n",
+      "stderr": ""
+    }
+  ],
+  "gui": {
+    "example": "examples/HID_Feature.spie",
+    "isolated_session": "build/ui-hid-feature-preview-20261114.spie",
+    "pid": 6188,
+    "feature_bytes": 3,
+    "original_bytes": 3,
+    "set_bytes": 3,
+    "get_bytes": 3,
+    "restored_bytes": 3,
+    "matches": true,
+    "completed": true,
+    "connected": true,
+    "windows_error": 0,
+    "observed_payload": [
+      165,
+      90
+    ],
+    "observed_original_payload": [
+      0,
+      0
+    ],
+    "log": "Feature confere: True",
+    "stop_release_confirmed": true,
+    "stop_capture": "/v1/captures/cycle-20261114-033321500-2887.jpg",
+    "preview_closed": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "layoutVersion": 2,
+  "initialization": "",
+  "loop": "// Exemplo sem saidas fisicas.\n// F8 inicia com um ciclo completo e depois entra nas chamadas.\n// Shift+F8 passa por cima; Ctrl+F8 termina a rotina atual.\n// F5 continua/pausa; F12 para. Comandos agem ao soltar.\nStatic Contador As Long\nStatic Resultado As Long\nContador++\nResultado = SomarDobro(Contador)\nResultado++\n",
+  "functions": "// Chama outra Function para demonstrar profundidade.\nFunction SomarDobro(ByVal valor As Long) As Long\n    Dim Parcial As Long\n    Parcial = Dobro(valor)\n    Return Parcial + 1\nEnd Function\n\nFunction Dobro(ByVal valor As Long) As Long\n    Return valor * 2\nEnd Function\n",
+  "watch": ["Contador", "Resultado", "Parcial", "valor", "System.Cycle"]
+}

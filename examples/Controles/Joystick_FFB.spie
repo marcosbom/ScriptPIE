@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "// Exemplo de saída Force Feedback física via DirectInput (Joystick.FFB).\nIf Joystick.HasFFB Then\n    Joystick.FFB.Gain = 0.8\n    If Joystick.FFB.Supports(FfbEffectKind.Sine) Then\n        With Joystick.FFB.Effect(1)\n            .Type = FfbEffectKind.Sine\n            .Magnitude = 0.7\n            .Period = 120\n            .Duration = 350\n        End With\n    End If\nElse\n    Debug.Print(\"Joystick sem suporte a FFB DirectInput.\")\nEnd If\n",
+  "loop": "// Botão 1 dispara efeito Sine; eixo X aplica força direta persistente; Botão 2 para tudo.\nIf Joystick.Connected And Joystick.HasFFB Then\n    If Pressed(Joystick.Button1) Then Joystick.FFB.Effect(1).Start(1)\n    If Pressed(Joystick.Button2) Then\n        Joystick.FFB.StopAll()\n    ElseIf Joystick.Button3 Then\n        Joystick.FFB.ForceX = Joystick.X\n        Joystick.FFB.ForceY = Joystick.Y\n    End If\nEnd If\n",
+  "functions": "",
+  "watch": ["Joystick.Connected", "Joystick.HasFFB", "Joystick.FFB.Supported", "Joystick.FFB.AxisCount", "Joystick.FFB.Acquired", "Joystick.FFB.Status", "Joystick.FFB.Active", "Joystick.FFB.Gain", "Joystick.FFB.ForceX", "Joystick.FFB.ForceY", "Joystick.FFB.EffectCount", "Joystick.FFB.Effect(1).Playing"]
+}

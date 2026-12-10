@@ -1,0 +1,17 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nSystem.FPS = 100\nStatic Data As Date = DateTime(\"31/12/2012 15:05:09\", vbDayFirst)\nStatic Numero As Double = 1234.5\nStatic Preciso As Long = (Long)\"9223372036854775807\"\nStatic DataFormatada As String\nStatic NumeroFormatado As String\nStatic InteiroFormatado As String\nStatic Direto As String\nStatic TipoData As Long\nStatic NomeData As String\nStatic TipoInteiro As Long\nDataFormatada = Apresentar(Data)\nNumeroFormatado = Apresentar(Numero)\nInteiroFormatado = Apresentar(Preciso)\nDireto = Format(Data, \"dd/mm/yyyy hh:nn\")\nTipoData = Tipo(Data)\nNomeData = TypeName(Data)\nTipoInteiro = Tipo(Preciso)\n",
+  "functions": "Function Apresentar(ByVal Valor As Any) As String\n    Select Case VarType(Valor)\n        Case vbDate\n            Return Format(Valor, \"dd/mm/yyyy hh:nn\")\n        Case vbByte, vbShort, vbInteger, vbLong, vbFloat, vbDouble\n            Return Format(Valor, \"#.###,00\")\n        Case Else\n            Return TypeName(Valor)\n    End Select\nEnd Function\n\nFunction Tipo(ByVal Valor As Any) As Long\n    Return VarType(Valor)\nEnd Function\n",
+  "watch": [
+    "DataFormatada",
+    "NumeroFormatado",
+    "InteiroFormatado",
+    "Direto",
+    "TipoData",
+    "NomeData",
+    "TipoInteiro"
+  ]
+}

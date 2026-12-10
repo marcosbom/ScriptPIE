@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public W As New Thread\nPublic Texto As String\nW.Execute = AddressOf Calcular\nW.Value = 35\nW.Start\nDebug.Print(\"P: pausa, R: retoma, E: envia, C: cancela, S: para, I: inicia novamente\")\n",
+  "loop": "If Pressed(Keyboard.P) Then W.Pause\nIf Pressed(Keyboard.R) Then W.Resume\nIf Pressed(Keyboard.E) Then W.Post(\"mensagem\")\nIf Pressed(Keyboard.C) Then W.Cancel\nIf Pressed(Keyboard.S) Then W.Stop\nIf Pressed(Keyboard.I) Then W.Start\nIf W.Poll(Texto) Then Debug.Print(Texto)\n",
+  "functions": "Function Calcular(ByVal X As Long) As Long\n    Worker.Reply(\"Pronto\")\n    Dim Mensagem As String\n    While Not Worker.Cancelled\n        If Worker.Receive(Mensagem, 1000) Then Worker.Reply(\"Eco: \" & Mensagem)\n    Wend\n    Worker.Reply(\"Limpeza concluída\")\n    Return X + 7\nEnd Function\n",
+  "watch": ["W.Status", "W.Value", "W.LastReturn", "W.Error", "Texto"]
+}

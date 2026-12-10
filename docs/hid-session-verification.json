@@ -1,0 +1,38 @@
+{
+  "sessions": [
+    {
+      "name": "hid_sessions_core",
+      "exit_code": 0,
+      "stdout": "PASS: 88 HID session checks (paths, modes, sizes, whole reports, buffers, IDs, queues, errors and cleanup)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "hid_sessions_physical",
+      "exit_code": 0,
+      "stdout": "Metadata-capable HID present: yes\r\nBASIC HID echo: 64 reports, 4096 payload bytes, all byte values; exact report boundaries\r\nPhysical disconnect Win32 code: 1167\r\nPhysical HID sizes, modes, queue overflow and close/reopen/cancellation passed\r\nPASS: 294 Windows HID session checks including physical BASIC I/O\r\n",
+      "stderr": ""
+    }
+  ],
+  "gui": {
+    "isolated_session": "build/ui-hid-io-preview-20261113.spie",
+    "example": "examples/HID_Eco.spie",
+    "observed_running_snapshot": {
+      "connection": 1,
+      "connected": true,
+      "input_report_bytes": 65,
+      "output_report_bytes": 65,
+      "feature_report_bytes": 3,
+      "sent_reports": 45,
+      "received_reports": 45,
+      "echo_errors": 0,
+      "win32_error": 0
+    },
+    "exclusive_open_before_run": true,
+    "exclusive_open_during_run_win32_error": 32,
+    "stopped_with": "F12 release",
+    "exclusive_open_after_stop": true,
+    "probe_sessions_closed": true,
+    "preview_closed": true,
+    "user_session_used_for_test": false
+  }
+}

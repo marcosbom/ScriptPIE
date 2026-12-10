@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Segure A para produzir B. A entrada original não é bloqueada.\nKeyboard.B = Keyboard.A\n\n// Shift esquerdo também pode produzir Space.\nKeyboard.Space = Keyboard.LeftShift\n",
+  "functions": "// Declare Sub e Function nesta aba.\n",
+  "watch": ["Keyboard.A", "Output.Keyboard.B", "Keyboard.LeftShift", "Output.Keyboard.Space"]
+}

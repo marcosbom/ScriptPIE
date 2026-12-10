@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public T As New Timer\nPublic LedLigado As Boolean\nPublic UltimoId As Long\nPublic RetornoNoLoop As Long\n\nTimer.Interval = 500\nTimer.Execute = AddressOf PiscaLEDs\nTimer.Start\n\n// Instância independente como cronômetro, sem callback.\nT.Start\n",
+  "loop": "// O callback roda depois do Loop; aqui lemos seu retorno mais recente.\nRetornoNoLoop = Timer.LastReturn\n",
+  "functions": "Function PiscaLEDs(ByVal Y As Long) As Long\n    UltimoId = Y\n    LedLigado = Not LedLigado\n    If Timer.Count >= 6 Then Return vbTimerCancel\n    Return Timer.Count\nEnd Function\n",
+  "watch": ["Timer.Count", "Timer.Elapsed", "Timer.Running", "Timer.LastReturn", "RetornoNoLoop", "T.Elapsed", "T.Id", "LedLigado", "UltimoId"]
+}

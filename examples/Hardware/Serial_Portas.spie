@@ -1,0 +1,10 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "layoutVersion": 2,
+  "initialization": "",
+  "loop": "// Enumera as portas COM do Windows sem abrir nenhuma delas.\nStatic Portas() As String\nStatic Quantidade As Long\nStatic Nome As String\nStatic Descricao As String\nStatic Identidade As String\nIf System.Cycle = 0 Then\n    Portas = Serial.Ports()\n    Quantidade = Portas.Length\n    Debug.Print(\"Portas encontradas: \" & (String)Quantidade)\n    For Each Nome In Portas\n        Descricao = Serial.PortDescription(Nome)\n        Identidade = Serial.PortId(Nome)\n        Debug.Print(Nome & \" - \" & Descricao)\n        Debug.Print(Identidade)\n    Next Nome\nEndIf\n",
+  "functions": "// Serial.Ports() atualiza o snapshot de portas do Windows e retorna String().\n// Serial.PortDescription e Serial.PortId consultam esse snapshot por nome COM.\n// Nenhum protocolo ou hardware especifico e exigido.\n",
+  "watch": ["Quantidade", "Nome", "Descricao", "Identidade"]
+}

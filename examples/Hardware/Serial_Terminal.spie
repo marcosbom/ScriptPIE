@@ -1,0 +1,19 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "layoutVersion": 2,
+  "initialization": "",
+  "loop": "Option String Code ANSI\n// Configure a porta, baud e comando para o seu equipamento.\n// COM8/115200 correspondem a bancada atual, nao a um requisito.\nConst NomePorta As String = \"COM8\"\nConst Baud As Long = 115200\nConst Comando As String = \"HELLO\" & vbLf\nStatic Porta As New Serial\nStatic Recebido(0 To 255) As Byte\nStatic Quantidade As Long\nStatic TotalRecebido As Long\nStatic TotalEnviado As Long\nStatic Indice As Long\nStatic Linha As String\nStatic Envio As String\nStatic OffsetEnvio As Long\nStatic Aceitos As Long\nStatic Conectada As Boolean\nStatic ErroWindows As Long\nSystem.FPS = 100\nIf Not Porta.IsOpen Then\n    Porta.Port = NomePorta\n    Porta.Baud = Baud\n    Porta.Open()\nEndIf\nConectada = Porta.Connected\nErroWindows = Porta.Error\nIf Conectada Then\n    // Um novo comando somente quando o anterior ja entrou inteiro na fila.\n    If Pressed(Keyboard.Space) And Envio = \"\" Then\n        Envio = Comando\n        OffsetEnvio = 0\n    EndIf\n    If Envio <> \"\" Then\n        Aceitos = Porta.Write(Envio, -1, OffsetEnvio)\n        OffsetEnvio = OffsetEnvio + Aceitos\n        TotalEnviado = TotalEnviado + Aceitos\n        If OffsetEnvio = LenB(Envio) Then Envio = \"\"\n    EndIf\n    Quantidade = Porta.Read(Recebido())\n    TotalRecebido = TotalRecebido + Quantidade\n    For Indice = 0 To Quantidade - 1\n        Select Case Recebido(Indice)\n            Case 10\n                Debug.Print(Linha)\n                Linha = \"\"\n            Case 13\n                // Ignora CR somente nesta apresentacao de terminal.\n            Case 9, 32 To 126\n                Linha = Linha & Chr(Recebido(Indice))\n            Case Else\n                Linha = Linha & \"[\" & (String)Recebido(Indice) & \"]\"\n        End Select\n        If LenB(Linha) >= 2048 Then\n            Debug.Print(Linha)\n            Linha = \"\"\n        EndIf\n    Next Indice\nEndIf\n",
+  "functions": "// Porta.Read e Porta.Write sao transportes genericos de bytes.\n// Para texto simples, tambem ha Porta.ReadText().\n// Pare a execucao para fechar automaticamente a porta.\n",
+  "watch": [
+    "Porta",
+    "Conectada",
+    "ErroWindows",
+    "Quantidade",
+    "TotalRecebido",
+    "TotalEnviado",
+    "Linha",
+    "OffsetEnvio"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Contador As Wrap Byte = 255\nPublic ComSinal As Wrap SByte = 127\nPublic Mascara As ULong = 0xFFFFFFFFFFFFFFFFUL\nPublic Ativo As Boolean = True\n",
+  "loop": "// Veja o wrap e o valor decimal de ULong no Watch.\nIf System.Cycle = 0 Then\n    Contador++\n    ComSinal++\nEnd If\n",
+  "functions": "",
+  "watch": ["Contador", "ComSinal", "Mascara", "Ativo"]
+}

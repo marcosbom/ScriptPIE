@@ -1,0 +1,25 @@
+Class DemoGuarda
+Private:
+    Multiplicador As Long
+Public:
+    Sub Initialize(ByVal Multiplicador As Long)
+        This.Multiplicador = Multiplicador
+        Ocupados++
+    End Sub
+
+    Property Get Fator() As Long
+        Return Multiplicador
+    End Property
+
+    Property Let Fator(ByVal Valor As Long)
+        Multiplicador = Valor
+    End Property
+
+    Function Processar(ByVal Dados As Long) As Long
+        Return Dados * Multiplicador
+    End Function
+
+    Sub Terminate()
+        Ocupados--
+    End Sub
+End Class

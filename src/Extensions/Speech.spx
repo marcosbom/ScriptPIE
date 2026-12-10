@@ -1,0 +1,70 @@
+SPX/1
+Binary "speech.dll"
+StringCode UTF8
+
+// Sintese de voz (TTS neural Piper via sherpa-onnx) e reconhecimento de voz offline (STT via Vosk)
+// em Portugues (Brasil) e Ingles (Estados Unidos), sem depender de pacotes do Windows.
+Object Speech Singleton Create "speech_create" Destroy "speech_destroy" Cycle "speech_cycle"
+    // Idioma ativo para fala e reconhecimento: "pt-BR" (padrao) ou "en-US".
+    Property Get Language() As String Alias "speech_get_language"
+    Property Let Language(ByVal Idioma As String) Alias "speech_set_language"
+
+    // True se o motor de sintese de voz (TTS) e o modelo do idioma ativo estiverem disponiveis.
+    Property Get Available() As Boolean Alias "speech_get_available"
+    // True se o motor de reconhecimento (STT) e o modelo do idioma ativo estiverem disponiveis.
+    Property Get RecognizerAvailable() As Boolean Alias "speech_get_recognizer_available"
+
+    // Volume da fala TTS (0..100, padrao 100).
+    Property Get Volume() As Double Alias "speech_get_volume"
+    Property Let Volume(ByVal Valor As Double) Alias "speech_set_volume"
+
+    // Velocidade da fala TTS (0.5..2.0, padrao 1.0).
+    Property Get Rate() As Double Alias "speech_get_rate"
+    Property Let Rate(ByVal Valor As Double) Alias "speech_set_rate"
+
+    // True enquanto houver fala sendo sintetizada ou reproduzida.
+    Property Get Speaking() As Boolean Alias "speech_get_speaking"
+
+    // Liga ou desliga a escuta continua do microfone para reconhecimento de voz.
+    Property Get Listening() As Boolean Alias "speech_get_listening"
+    Property Let Listening(ByVal Ativo As Boolean) Alias "speech_set_listening"
+
+    // True exatamente no ciclo em que uma nova frase final foi reconhecida.
+    Property Get HasNewText() As Boolean Alias "speech_get_has_new_text"
+    // Ultima frase final reconhecida (persiste ate a proxima ou Clear).
+    Property Get Text() As String Alias "speech_get_text"
+    // Texto parcial ao vivo enquanto o usuario ainda esta falando.
+    Property Get PartialText() As String Alias "speech_get_partial_text"
+    // Confianca estimada (0.0..1.0) da ultima frase final reconhecida.
+    Property Get Confidence() As Double Alias "speech_get_confidence"
+    // Nivel instantaneo (0.0..1.0) do sinal do microfone entrando no reconhecedor.
+    Property Get MicLevel() As Double Alias "speech_get_mic_level"
+    // Diagnostico do ultimo erro de fala ou reconhecimento (vazio se sem erro).
+    Property Get LastError() As String Alias "speech_get_last_error"
+
+    // Fala o texto em segundo plano sem bloquear o Loop. Interromper=True corta a fala atual e limpa a fila.
+    Function Say(ByVal Texto As String, Optional ByVal Interromper As Boolean = False) As Boolean Alias "speech_say"
+    // Interrompe imediatamente a fala atual e limpa a fila de falas pendentes.
+    Sub StopSpeaking() Alias "speech_stop_speaking"
+    // Sintetiza o texto e grava um arquivo WAV PCM16 offline (util para reuso com Sound).
+    Function SaveWav(ByVal Texto As String, ByVal Arquivo As String) As Boolean Alias "speech_save_wav"
+
+    // Inicia a escuta do microfone para reconhecimento de voz.
+    Function StartListening() As Boolean Alias "speech_start_listening"
+    // Para a escuta do microfone.
+    Sub StopListening() Alias "speech_stop_listening"
+
+    // Define lista de comandos permitidos separados por '|' ou quebra de linha (gramatica fechada).
+    Function SetGrammar(ByVal Comandos As String) As Boolean Alias "speech_set_grammar"
+    // Adiciona uma frase/comando a gramatica atual.
+    Function AddCommand(ByVal Frase As String) As Boolean Alias "speech_add_command"
+    // Remove a gramatica restrita e volta para ditado livre (vocabulario completo do idioma).
+    Sub ClearGrammar() Alias "speech_clear_grammar"
+
+    // Retorna True durante todo o ciclo atual se a frase/comando foi reconhecido (ignora acentos e caixa).
+    Function Said(ByVal Frase As String, Optional ByVal ConfiancaMin As Double = 0.0) As Boolean Alias "speech_said"
+    // Reconhece offline um arquivo WAV PCM16 mono/estereo (util para transcricao e testes).
+    Function RecognizeWav(ByVal Arquivo As String) As String Alias "speech_recognize_wav"
+    // Limpa Text, PartialText e Confidence.
+    Sub Clear() Alias "speech_clear"
+End Object

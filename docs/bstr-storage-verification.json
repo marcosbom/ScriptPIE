@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "pie_declare_tests",
+      "exit_code": 0,
+      "stdout": "PASS: 76 Declare/DLL checks (Win64 ABI, signed bits, ANSI/Unicode header storage, zero-copy ByRef, immediate returns, true aliases, Any/ByRef, LastDllError, lazy loading and native budget exclusion)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "pie_basic_tests",
+      "exit_code": 0,
+      "stdout": "PASS: 207 BASIC String checks (VB positions/optionals, encodings, ANSI Chr/Asc, NLS, purity, constants, limits and diagnostics)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "pie_string_tests",
+      "exit_code": 0,
+      "stdout": "PASS: 1156 ANSI/Unicode storage checks (DWORD header, NULs, UTF-16 units, direct DLL pointers, aliasing, value semantics and compile patterns)\r\n",
+      "stderr": ""
+    }
+  ],
+  "gui": {
+    "example": "examples/Declare_DLL.spie",
+    "isolated_session": "build/ui-bstr-preview-20261114.spie",
+    "pid": 1168,
+    "string_code": "Unicode",
+    "computer_name": "DELL",
+    "success": 1,
+    "reserved_name_units": 63,
+    "reserved_path_bytes": 518,
+    "path_length_returned": 46,
+    "path_watch_ends_with": "bin\\ScriptPIE.exe",
+    "captured_last_dll_error": -2147483647,
+    "stop_release_confirmed": true,
+    "capture": "/v1/captures/cycle-20261114-134153987-3031.jpg",
+    "preview_closed": true
+  },
+  "physical_hid_regression": {
+    "name": "bstr_hid_physical",
+    "exit_code": 0,
+    "stdout": "Metadata-capable HID present: yes\r\nBASIC Feature: 256 Set/Get roundtrips, all byte values; modes/IDs/offsets/unchanged buffers passed\r\nBASIC HID echo: 64 reports, 4096 payload bytes, all byte values; exact report boundaries\r\nPhysical disconnect Win32 code: 1167\r\nPhysical HID sizes, modes, queue overflow and close/reopen/cancellation passed\r\nPASS: 1363 Windows HID session checks including physical BASIC I/O\r\n",
+    "stderr": ""
+  }
+}

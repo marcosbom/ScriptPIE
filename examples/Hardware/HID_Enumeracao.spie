@@ -1,0 +1,21 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "layoutVersion": 2,
+  "initialization": "",
+  "loop": "// Ajuste os filtros; -1 significa qualquer valor, zero e um ID real.\n// VID/PID hexadecimais da bancada atual; ajuste ao seu dispositivo.\nConst FiltroVID As Long = 0x2341\nConst FiltroPID As Long = 0x8037\nStatic Caminhos() As String\nStatic Quantidade As Long\nStatic Caminho As String\nStatic Nome As String\nStatic Fabricante As String\nStatic Serie As String\nStatic VID As Long\nStatic PID As Long\nStatic Pagina As Long\nStatic Uso As Long\nStatic CaminhoRaw As String\nIf System.Cycle = 0 Then\n    Caminhos = HID.Devices(FiltroVID, FiltroPID)\n    Quantidade = Caminhos.Length\n    Debug.Print(\"Colecoes encontradas: \" & (String)Quantidade)\n    For Each Caminho In Caminhos\n        Nome = HID.Name(Caminho)\n        Fabricante = HID.Manufacturer(Caminho)\n        Serie = HID.SerialNumber(Caminho)\n        VID = HID.VID(Caminho)\n        PID = HID.PID(Caminho)\n        Pagina = HID.UsagePage(Caminho)\n        Uso = HID.Usage(Caminho)\n        Debug.Print(Nome & \" | VID=\" & (String)VID & \" PID=\" & (String)PID)\n        Debug.Print(\"Usage Page=\" & (String)Pagina & \" Usage=\" & (String)Uso)\n        Debug.Print(Caminho)\n        If Pagina = 65440 And Uso = 1 Then CaminhoRaw = Caminho\n    Next Caminho\nEndIf\n",
+  "functions": "// HID.Devices(): todos. HID.Devices(VID): somente fabricante.\n// HID.Devices(, PID): somente produto. HID.Devices(VID, PID): ambos.\n// Cada colecao HID possui seu proprio caminho, mesmo no mesmo USB.\n// Os metodos de metadados consultam a ultima lista pelo caminho.\n",
+  "watch": [
+    "Quantidade",
+    "Nome",
+    "Caminho",
+    "VID",
+    "PID",
+    "Pagina",
+    "Uso",
+    "CaminhoRaw",
+    "Fabricante",
+    "Serie"
+  ]
+}

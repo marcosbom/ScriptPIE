@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Tarefa As New Thread\nPublic Resposta As String\nPublic Terminou As Boolean\nTarefa.Execute = AddressOf Processar\nTarefa.Value = 42\nTarefa.Start\nTarefa.Post(\"Olá do Loop\")\n",
+  "loop": "If Not Terminou Then\n    If Tarefa.Poll(Resposta) Then\n        Debug.Print(Resposta)\n        Tarefa.Cancel\n    End If\n    If Tarefa.Status = \"Completed\" Then\n        Debug.Print(Tarefa.LastReturn)\n        Terminou = True\n    ElseIf Tarefa.Status = \"Failed\" Then\n        Debug.Print(Tarefa.Error)\n        Terminou = True\n    End If\nEnd If\n",
+  "functions": "Function Processar(ByVal Valor As Long) As Long\n    Dim Mensagem As String\n    While Not Worker.Cancelled\n        If Worker.Receive(Mensagem, 500) Then\n            Worker.Reply(\"Recebido: \" & Mensagem)\n        End If\n    Wend\n    Return Valor\nEnd Function\n",
+  "watch": ["Tarefa.Status", "Resposta", "Tarefa.LastReturn", "Terminou"]
+}

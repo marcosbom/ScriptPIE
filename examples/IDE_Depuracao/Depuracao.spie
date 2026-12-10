@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// F8: executa o primeiro ciclo e para no começo do segundo.\n// Declarações são executadas, mas não são paradas do F8.\nConst Passo As Long = 1\nStatic Ciclos As Long\nStatic Valor As Long\nSystem.FPS = 100\nCiclos = Ciclos + 1\nValor = (Valor + Passo) Mod 100\nValor = Calcular(Valor)\n// F9 nesta linha executável cria/remove um breakpoint.\nValor = Valor + 1\n",
+  "functions": "// Shift+F2 sobre Calcular navega para esta declaração.\nFunction Calcular(ByVal Entrada As Long) As Long\n    Dim Parcial As Long\n    Parcial = Entrada * 2\n    Return Parcial\nEnd Function\n",
+  "watch": ["Ciclos", "Valor", "Passo", "Entrada", "Parcial", "System.Cycle", "System.FPS", "System.DeltaTimer"]
+}

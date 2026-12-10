@@ -1,0 +1,10 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "layoutVersion": 2,
+  "initialization": "#Library \"Filter.spx\"\n\nPublic Filtro As New Filter\nPublic Contador As Long\nPublic Suave As Double\nPublic Ativo As Boolean\nFiltro.Mode = FilterMode.Smooth\nFiltro.Factor = 0.20\nSystem.FPS = 60\n",
+  "loop": "// Exemplo de produtividade, sem saídas físicas.\n// Pare o mouse em Update ou Dobro por 1 s para ver a assinatura.\n// Clique numa palavra para abrir sua Ajuda Contextual.\n// F8 inicia a depuração; depois avança por instrução.\n// Durante a pausa, passe o mouse em Contador ou Suave para ver valores.\nContador++\nSuave = Filtro.Update((Double)Dobro(Contador))\nAtivo = True\n\n// Para experimentar sugestões, digite System. em uma linha nova,\n// ou Dim teste As seguido de espaço. Selecione com Cima/Baixo.\n// Tab confirma o nome; Espaço confirma e insere espaço; Enter confirma e quebra linha.\n",
+  "functions": "// Retorna o valor multiplicado pelo fator; o fator padrão é 2.\nFunction Dobro(ByVal valor As Long, Optional ByVal fator As Long = 2) As Long\n    Return valor * fator\nEnd Function\n",
+  "watch": ["Contador", "Suave", "Ativo", "System.Cycle"]
+}

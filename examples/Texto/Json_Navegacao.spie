@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Dados As New Json\nPublic Texto As String\nPublic Quantidade As Long\nPublic Fragmento As String\nDados.Parse(\"{\"\"output\"\":[{\"\"content\"\":[{\"\"text\"\":\"\"primeiro\"\"}]}]}\")\nTexto = Dados.GetStringAt(\"/output/0/content/0/text\")\nDados.SetJsonAt(\"/output/0/content/-\", \"{\"\"text\"\":\"\"segundo\"\"}\")\nQuantidade = Dados.CountAt(\"/output/0/content\")\nFragmento = Dados.GetJsonAt(\"/output/0/content\")\nDebug.Print(Texto)\nDebug.Print(Fragmento)\n",
+  "loop": "// Os valores da navegação e da edição aparecem no Watch.\n",
+  "functions": "",
+  "watch": ["Texto", "Quantidade", "Fragmento"]
+}

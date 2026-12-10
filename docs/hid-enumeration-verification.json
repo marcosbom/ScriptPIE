@@ -1,0 +1,19 @@
+{
+  "core": {
+    "name": "hid_enumeration_core",
+    "exit_code": 0,
+    "stdout": "PASS: 167 HID enumeration checks (VID/PID filters, optional slots, snapshots, metadata, types, errors, encoding and native time)\r\n",
+    "stderr": ""
+  },
+  "windows": {
+    "name": "hid_enumeration_windows",
+    "exit_code": 0,
+    "stdout": "Present HID collections: 12\r\nPASS: 73 Windows HID enumeration checks\r\n",
+    "stderr": ""
+  },
+  "physical": {
+    "exit_code": 0,
+    "stdout": "Present HID collections: 12\r\nArduino Micro | VID=9025 PID=32823 page=65440 usage=1 | \\\\?\\hid#vid_2341&pid_8037&mi_02#8&2cb480a5&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col01#8&449d2dc&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col02#8&449d2dc&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col03#8&449d2dc&0&0002#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col04#8&449d2dc&0&0003#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nPASS: 81 Windows HID enumeration checks including physical BASIC filters\r\n",
+    "stderr": ""
+  }
+}

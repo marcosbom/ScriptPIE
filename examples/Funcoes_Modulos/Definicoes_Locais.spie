@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "#Define Perfil = 2\n#If Perfil = 1 Then\nPublic Crescente As Boolean = False\n#ElseIf Perfil = 2 And (True Xor False) Then\nPublic Crescente As Boolean = True\n#Else\nPublic Crescente As Boolean = False\n#EndIf\n",
+  "loop": "Dim Dados(1 To 3) As Long\nDados(1) = 5000000000\nDados(2) = -8000000000\nDados(3) = 9\nBubbleSort(Dados, Crescente)\nDim Primeiro As Long = Dados(1)\nDim Ultimo As Long = Dados(3)\n// Perfil 2: Primeiro = -8000000000 e Ultimo = 5000000000.\n",
+  "functions": "Public Sub BubbleSort(ByRef Dados() As Long, ByVal Crescente As Boolean)\n    #DefSub Troca(ByRef A As Long, ByRef B As Long)\n        Dim Temp As Long = A\n        A = B\n        B = Temp\n    #EndDef\n\n    #DefFunc ForaDeOrdem(ByVal A As Long, ByVal B As Long, ByVal Subindo As Boolean) As Boolean\n        Return (Subindo And A > B) Or (Not Subindo And A < B)\n    #EndDef\n\n    Dim I As Long\n    Dim J As Long\n    Dim Inicio As Long = LBound(Dados)\n    Dim Fim As Long = UBound(Dados)\n    For I = Inicio To Fim - 1\n        For J = Inicio To Fim - 1 - (I - Inicio)\n            If ForaDeOrdem(Dados(J), Dados(J + 1), Crescente) Then Troca(Dados(J), Dados(J + 1))\n        Next J\n    Next I\nEnd Sub\n",
+  "watch": ["Crescente", "Primeiro", "Ultimo", "Dados(2)"]
+}

@@ -1,0 +1,21 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nSystem.FPS = 100\nStatic valores() As Double\nStatic Quantidade As Long\nStatic Soma As Double\nStatic Primeiro As Double\nStatic Ultimo As Double\nReDim valores(0 To 99)\nvalores(0) = 10.5\nReDim Preserve valores(0 To 199)\nQuantidade = 0\nSoma = 0\nFor Each valor As Double In valores\n    Quantidade++\n    Soma = Soma + valor\nNext valor\nPrimeiro = valores(0)\nUltimo = valores(199)\n",
+  "functions": "// ByRef compartilha o descritor; ReDim aqui atualiza o array do chamador.\nSub Expandir(ByRef dados() As Double, ByVal final As Long)\n    ReDim Preserve dados(LBound(dados) To final)\nEnd Sub\n",
+  "watch": [
+    "Quantidade",
+    "Soma",
+    "Primeiro",
+    "Ultimo",
+    "valores",
+    "valores.Length",
+    "LBound(valores)",
+    "UBound(valores)",
+    "valores(0)",
+    "valores(199)",
+    "valor"
+  ]
+}

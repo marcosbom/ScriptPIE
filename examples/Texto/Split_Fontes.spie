@@ -1,0 +1,22 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nSystem.FPS = 100\nStatic Linhas As New Split\nStatic Campos As New Split\nStatic Primeiro As String\nStatic LinhaDireta As String\nStatic LinhaDepoisToken As String\nStatic CamposLidos As Long\nStatic FontePadrao As String\nSplit.Text = \"fonte padrao\"\nFontePadrao = Split.Token(1)\nLinhas.Text = \"a;b||c;;\"\nLinhas.Delimiter = \"||\"\nCampos.Delimiter = \";\"\nCamposLidos = 0\nLinhas.Next()\nPrimeiro = Linhas.Value\nLinhaDireta = Linhas.Token(2)\nLinhaDepoisToken = Linhas.Value\nLinhas.Reset()\nWhile Linhas.Next()\n    Campos.Text = Linhas.Value\n    While Campos.Next()\n        CamposLidos++\n    Wend\nWend\n",
+  "functions": "// A instancia padrao Split conserva seus proprios dados.\n// Linhas e Campos sao duas instancias independentes; As New so inicializa uma vez no Loop.\n// Token(N) nao altera Value/Index/Length/Success ou a proxima posicao de Next.\n// Padroes: Delimiter=\" \", Compare=vbBinaryCompare.\n",
+  "watch": [
+    "FontePadrao",
+    "Primeiro",
+    "LinhaDireta",
+    "LinhaDepoisToken",
+    "CamposLidos",
+    "Split.Text",
+    "Split.Delimiter",
+    "Split.Compare",
+    "Linhas.Text",
+    "Linhas.Success",
+    "Campos.Text",
+    "Campos.Success"
+  ]
+}

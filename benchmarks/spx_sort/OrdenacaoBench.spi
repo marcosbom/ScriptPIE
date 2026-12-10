@@ -1,0 +1,33 @@
+// HeapSort ascendente de Long, sobre o array recebido. Índice inicial zero.
+Public Sub OrdenarSPI(ByRef Dados() As Long, ByVal Quantidade As Long)
+    If Quantidade < 2 Then Exit Sub
+    Dim Raiz As Long
+    Dim Ultimo As Long
+    Dim Maximo As Long
+    For Raiz = Quantidade / 2 - 1 To 0 Step -1
+        Afundar(Dados(), Raiz, Quantidade)
+    Next
+    For Ultimo = Quantidade - 1 To 1 Step -1
+        Maximo = Dados(0)
+        Dados(0) = Dados(Ultimo)
+        Dados(Ultimo) = Maximo
+        Afundar(Dados(), 0, Ultimo)
+    Next
+End Sub
+
+Private Sub Afundar(ByRef Dados() As Long, ByVal Raiz As Long, ByVal Quantidade As Long)
+    Dim Valor As Long = Dados(Raiz)
+    Dim Filho As Long = 2 * Raiz + 1
+    Dim Candidato As Long
+    Do While Filho < Quantidade
+        If Filho + 1 < Quantidade Then
+            If Dados(Filho) < Dados(Filho + 1) Then Filho++
+        End If
+        Candidato = Dados(Filho)
+        If Valor >= Candidato Then Exit Do
+        Dados(Raiz) = Candidato
+        Raiz = Filho
+        Filho = 2 * Raiz + 1
+    Loop
+    Dados(Raiz) = Valor
+End Sub

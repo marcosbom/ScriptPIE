@@ -1,0 +1,8 @@
+Module DemoModulo
+Public:
+    Function ProcessarGuardado(ByVal Dados As Long) As Long
+        Dim Guarda As New DemoGuarda(1)
+        Guarda.Fator = 2
+        Return Guarda.Processar(Dados)
+    End Function
+End Module

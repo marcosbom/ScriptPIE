@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Observe as variáveis no Watch. Este exemplo não gera saídas.\nStatic Contador As Long\nStatic Dobrado As Double\nStatic MediaAtual As Double\n\nSomar(Contador)\nDobrado = Multiplicar((Double)Contador)\nMediaAtual = Media(Dobrado)\n",
+  "functions": "// Sem ByVal/ByRef, total é ByRef e modifica Contador.\nSub Somar(total As Long, Optional ByVal passo As Long = 1)\n    total = total + passo\nEnd Sub\n\n// Retorno no estilo VB6: atribuição ao nome e Exit Function.\nFunction Multiplicar(ByVal valor As Double, Optional ByVal fator As Double = 2) As Double\n    Multiplicar = valor * fator\n    Exit Function\nEnd Function\n\n// Static preserva soma e quantidade entre chamadas/ciclos.\nFunction Media(ByVal x As Double) As Double\n    Static soma As Double\n    Static quantidade As Long\n    quantidade++\n    soma = soma + x\n    Return soma / (Double)quantidade\nEnd Function\n",
+  "watch": ["Contador", "Dobrado", "MediaAtual", "System.Cycle"]
+}

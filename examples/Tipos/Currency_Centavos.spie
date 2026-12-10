@@ -1,0 +1,19 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nSystem.FPS = 100\nStatic Saldo As Currency = (Currency)\"1.00\"\nStatic Debito As Currency = (Currency)\"0.90\"\nStatic Restante As Currency\nStatic Centavos As Long\nStatic Exibido As String\nStatic Recebidos As Long = 10\nStatic DeCentavos As Currency\nStatic Tipo As Long\nStatic Nome As String\nStatic Generico As String\nRestante = Saldo - Debito\nCentavos = (Long)(Restante * 100)\nExibido = Format(Restante, \"0,00\")\nDeCentavos = (Currency)Recebidos / 100\nTipo = VarType(Restante)\nNome = TypeName(Restante)\nGenerico = Mostrar(Restante)\n",
+  "functions": "Function Mostrar(ByVal Valor As Any) As String\n    Select Case VarType(Valor)\n        Case vbCurrency\n            Return Format(Valor, \"0,00\")\n        Case Else\n            Return TypeName(Valor)\n    End Select\nEnd Function\n",
+  "watch": [
+    "Saldo",
+    "Debito",
+    "Restante",
+    "Centavos",
+    "Exibido",
+    "DeCentavos",
+    "Tipo",
+    "Nome",
+    "Generico"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Sem saídas de teclado/mouse. Pressione/solte A e clique o mouse.\nStatic Subidas As Long\nStatic Descidas As Long\nStatic CliquesMouse As Long\nStatic CliquesControle As Long\nStatic Pulsos As Long\nStatic QuantidadeSubidas As Long\nStatic QuantidadeDescidas As Long\nStatic Pressionou As Boolean\nStatic Soltou As Boolean\nStatic Segurando As Boolean\nStatic PressaoLonga As Boolean\nStatic TempoPressionada As Double\nStatic Pulso As Boolean\nStatic Decorrido As Double\nStatic Intervalo As Double\nStatic Ciclo As Long\n\nQuantidadeSubidas = PressCount(Keyboard.A)\nQuantidadeDescidas = ReleaseCount(Keyboard.A)\nSubidas = Subidas + QuantidadeSubidas\nDescidas = Descidas + QuantidadeDescidas\nPressionou = Pressed(Keyboard.A)\nSoltou = Released(Keyboard.A)\nSegurando = Keyboard.A\nTempoPressionada = HeldTime(Keyboard.A)\nPressaoLonga = HeldDown(Keyboard.A, 0.5)\nCliquesMouse = CliquesMouse + PressCount(Mouse.LeftButton)\nCliquesControle = CliquesControle + PressCount(Joystick.Button1)\nPulso = Every(0.25)\nIf Pulso Then Pulsos++\nDecorrido = System.Elapsed\nIntervalo = System.Interval\nCiclo = System.Cycle\n",
+  "functions": "// Consultas do mesmo snapshot não consomem as bordas.\n// HeldTime/HeldDown/Every e System.Elapsed/Interval usam segundos.\n// Every pertence ao ponto do código, inclusive dentro de rotinas.\n",
+  "watch": ["Subidas", "Descidas", "PressCount(Keyboard.A)", "Released(Keyboard.A)", "HeldTime(Keyboard.A)", "HeldDown(Keyboard.A, 0.5)", "CliquesMouse", "CliquesControle", "Pulsos", "Decorrido", "Intervalo", "Ciclo"]
+}

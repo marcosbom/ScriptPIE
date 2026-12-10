@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Confira os botões e eixos no painel de dispositivos.\nif Joystick.Connected then\n    Keyboard.Space = Joystick.Button1\n    Keyboard.Enter = Joystick.Button2\n    Mouse.DeltaX = DeadZone(Joystick.X, 0.15) * 5\n    Mouse.DeltaY = DeadZone(Joystick.Y, 0.15) * 5\nendif\n",
+  "functions": "// Declare Sub e Function nesta aba.\n",
+  "watch": ["Joystick.Connected", "Joystick.Button1", "Joystick.X", "Joystick.Y", "Output.Keyboard.Space", "Output.Mouse.DeltaX"]
+}

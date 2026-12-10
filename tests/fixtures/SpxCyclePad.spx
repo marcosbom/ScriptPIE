@@ -1,0 +1,10 @@
+SPX/1
+Binary "spx_cycle_pad.dll"
+Provider "pad_cycle"
+
+Object CyclePad Default Create "pad_create" Destroy "pad_destroy"
+    Property Get A() As Boolean Alias "pad_a" Button "pad_a_key"
+    Property Get Published() As Long Alias "pad_published"
+    Sub Attach(ByVal Slot As Long) Alias "pad_attach"
+    Sub Stage(ByVal Level As Long) Alias "pad_stage"
+End Object

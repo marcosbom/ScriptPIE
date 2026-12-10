@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Exemplo sem saídas de teclado/mouse. Observe o Watch.\nOption String Code ANSI\nStatic Ciclos As Long\nStatic Resultado As Double\nStatic Codigo As Long\nStatic LinhaErro As Long\nStatic AbaErro As Long\nStatic Origem As String\nStatic Descricao As String\nStatic Recuperados As Long\nCiclos++\nOn Error GoTo TratarErro\nResultado = Dividir(10, 0)\nGoTo Fim\n\nTratarErro:\n    Codigo = Err.Number\n    LinhaErro = Err.Line\n    AbaErro = Err.Document\n    Origem = Err.Source\n    Descricao = Err.Description\n    Recuperados++\n    Resume Continuar\n\nContinuar:\n    Resultado = Dividir(10, 2)\nFim:\n",
+  "functions": "Function Dividir(ByVal Numerador As Double, ByVal Denominador As Double) As Double\n    Return Numerador / Denominador\nEnd Function\n",
+  "watch": ["Ciclos", "Resultado", "Codigo", "LinhaErro", "AbaErro", "Origem", "Descricao", "Recuperados", "Err.Number", "Err.Description", "Err.Line", "Err.Document"]
+}

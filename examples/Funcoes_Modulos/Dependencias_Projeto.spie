@@ -1,0 +1,36 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "initialization": "// As dependências deste projeto estão em Projeto → Propriedades.\n",
+  "loop": "Dim Resultado As Long = DemoModulo.ProcessarGuardado(21)\nRegex.Text = \"ScriptPIE\"\nDim Encontrou As Boolean = Regex.Matches(\"ScriptPIE\")\nIf System.Cycle = 0 And Encontrou Then Debug.Print(\"Resultado: \" & (String)Resultado)\n",
+  "functions": "",
+  "fps": 60,
+  "watch": ["Resultado", "Encontrou"],
+  "properties": {
+    "name": "Dependências do Projeto",
+    "role": "Carregar um include local e uma biblioteca global pelas propriedades",
+    "description": "DemoProjeto.spi é resolvido em ./Include; Regex.spx vem da Library global. O resultado esperado é 42.",
+    "dependencies": [
+      {
+        "kind": "spi",
+        "name": "DemoProjeto.spi",
+        "size": 882,
+        "modified": "2026-12-02T18:09:45Z",
+        "sha256": "59086cdea5d8eed5dcef2237f15927734bbf5e92efd163fb59f7f80f73964a57"
+      },
+      {
+        "kind": "spx",
+        "name": "Regex.spx",
+        "size": 1486,
+        "modified": "2026-12-04T03:00:45Z",
+        "sha256": "3c299a0210514936840bb515dfaaae898a26e78da73825099bc19459c13f734e",
+        "binary": {
+          "name": "regex.dll",
+          "size": 79463,
+          "modified": "2026-12-04T03:10:42Z",
+          "sha256": "003a1f505ea49c09ac8616b320d802434913a3204b42757fed68d4df1ba28f2e"
+        }
+      }
+    ]
+  }
+}

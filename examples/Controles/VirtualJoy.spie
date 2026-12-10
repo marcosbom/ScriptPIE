@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "// VirtualJoy padrão já vincula automaticamente ao ID 1. Para mais dispositivos: Public V2 As New VirtualJoy : V2.Attach(2)\nIf Not VirtualJoy.Available Then Debug.Print(VirtualJoy.Status)\n",
+  "loop": "If VirtualJoy.Attached Then\n    If Joystick.Connected Then\n        VirtualJoy.X = Joystick.X\n        VirtualJoy.Y = Joystick.Y\n    Else\n        VirtualJoy.X = 0.0\n        VirtualJoy.Y = 0.0\n    End If\n    VirtualJoy.Button1 = Keyboard.Space\n    VirtualJoy.Button2 = Mouse.LeftButton\nEnd If\n",
+  "functions": "",
+  "watch": ["Joystick.Connected", "VirtualJoy.Available", "VirtualJoy.Count", "VirtualJoy.Attached", "VirtualJoy.Id", "VirtualJoy.LastError", "VirtualJoy.X", "VirtualJoy.Y", "VirtualJoy.Button1", "VirtualJoy.FFB.Status", "VirtualJoy.FFB.EffectCount", "VirtualJoy.FFB.ForceValid", "VirtualJoy.FFB.ForceMagnitude"]
+}

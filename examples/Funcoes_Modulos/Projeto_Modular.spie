@@ -1,0 +1,12 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "initialization": "#Define Exemplo\n#IfDef Exemplo Then\n#Include \"DemoProjeto.spi\"\n#EndIf\n\n#Define Revisao = -1\n#If Revisao >= 0 Then\n#Include \"NaoEntra.spi\"\n#EndIf\n",
+  "loop": "Dim Resultado As Long = DemoModulo.ProcessarGuardado(21)\n// Após o Return, Resultado = 42 e Ocupados = 0.\n",
+  "functions": "",
+  "fps": 60,
+  "watch": [
+    "Resultado",
+    "Ocupados"
+  ]
+}

@@ -1,0 +1,9 @@
+SPX/1
+Binary "FunNovas.dll"
+Function Calcular(ByVal X As Long) As Long Alias "spx_calcular"
+Sub Anotar(ByVal X As Long) Alias "spx_anotar"
+Function UltimaAnotacao() As Long Alias "spx_ultima_anotacao"
+Object ContadorNativo Create "spx_criar" Destroy "spx_fechar"
+Sub Somar(ByVal X As Long) Alias "spx_somar"
+Function Valor() As Long Alias "spx_valor"
+End Object

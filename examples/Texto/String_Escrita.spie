@@ -1,0 +1,19 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nSystem.FPS = 100\nStatic Texto As String\nStatic Copia As String\nStatic Depois As String\nStatic Tamanho As Long\nStatic Bytes As Long\nStatic Nulo As Boolean\nStatic Invalido As String = \"duas\"\nStatic Codigo As Long\nTexto = \"ABCD\"\nCopia = Texto\nTexto(2) = \"x\"\nMudar(Texto)\nTexto(4) = Chr(0)\nDepois = Texto\nTamanho = Len(Texto)\nBytes = LenB(Texto)\nNulo = Texto(4) = Chr(0)\nOn Error Resume Next\nTexto(1) = Invalido\nCodigo = Err.Number\n",
+  "functions": "Sub Mudar(ByRef Valor As String)\n    Valor(1) = \"Z\"\nEnd Sub\n",
+  "watch": [
+    "Texto",
+    "Copia",
+    "Depois",
+    "Texto(1)",
+    "Texto(2)",
+    "Tamanho",
+    "Bytes",
+    "Nulo",
+    "Codigo"
+  ]
+}

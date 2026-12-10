@@ -1,0 +1,21 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "#Library \"Regex.spx\"\nOption String Code Unicode\nSystem.FPS = 100\n",
+  "loop": "Dim Valido As Boolean\nDim Quantidade As Long\nDim PrimeiroIndice As Long\nDim UltimoValor As String\nDim UltimoTamanho As Long\nRegex.Text = \"Sensor=123\"\nValido = Regex.Matches(\"Sensor=#{3}\")\nRegex.Text = \"Temp: -12.5C; T=23.75C; R=8.2\"\nQuantidade = 0\nPrimeiroIndice = 0\nUltimoValor = \"\"\nWhile Regex.Search(\"#{1,3}.#{1,2}\")\n    Quantidade++\n    If Quantidade = 1 Then PrimeiroIndice = Regex.Index\n    UltimoValor = Regex.Value\n    UltimoTamanho = Regex.Length\nWend\n// Regex.Success=False e Index=0 indicam o fim da busca.\n// UltimoValor conserva a copia do ultimo resultado.\n",
+  "functions": "// Um objeto Regex por execucao, persistente entre ciclos.\n// Atribuir Text reinicia a busca. Regex.Reset() reinicia o mesmo texto.\n// Dialeto Voodoo: * ? # [classe] ^ $ | + {m,n}. Ponto e literal.\n// Repeticoes sao possessivas; # aceita sinal menos opcional.\n",
+  "watch": [
+    "Valido",
+    "Quantidade",
+    "PrimeiroIndice",
+    "UltimoValor",
+    "UltimoTamanho",
+    "Regex.Text",
+    "Regex.Success",
+    "Regex.Index",
+    "Regex.Length",
+    "Regex.Value",
+    "Regex.IgnoreCase"
+  ]
+}

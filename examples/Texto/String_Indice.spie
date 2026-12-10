@@ -1,0 +1,18 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code Unicode\nStatic X As String = \"AB\" & Chr(0) & \"CD\"\nStatic I As Long\nStatic Newsize As Long\nStatic Copia As String\nNewsize = Len(X)\nFor I = 1 To Len(X)\n    If X(I) = Chr(0) Then\n        Newsize = I - 1\n        Exit For\n    EndIf\nNext I\nCopia = Left(X, Newsize)\n",
+  "functions": "// X(I) retorna uma unidade como String. Indices de 1 ate Len(X).\n// NUL interno nao reduz o tamanho; o script usa Newsize para recortar.\n// Troque Unicode por ANSI para unidades de 8 bits.\n",
+  "watch": [
+    "X",
+    "Len(X)",
+    "LenB(X)",
+    "I",
+    "X(1)",
+    "X(I)",
+    "Newsize",
+    "Copia"
+  ]
+}

@@ -1,0 +1,860 @@
+{
+  "serial": {
+    "baseline_flash_sha256": "185a87f24e7f520bdcf37dcfa854c25f29d515b2a5aa6d603bd5d8364807b599",
+    "baseline_bytes": 32768,
+    "port": "COM4",
+    "exit_code": 0,
+    "stdout": "HELLO SERIAL_TEST/1 board=32u4 baud=115200\r\r\nREADY 256\r\r\nBINARY PASS 256 bytes; 4 BASIC cycles; 62.5117 ms\r\nREADY 4096\r\r\nBINARY PASS 4096 bytes; 31 BASIC cycles; 484.285 ms\r\nREADY 65536\r\r\nBINARY PASS 65536 bytes; 452 BASIC cycles; 7062.25 ms\r\nSTATUS RX=69888 TX=69888 pending=0\r\r\nOK TEXT\r\r\nPASS: 69984 physical serial checks; 69888 binary bytes through BASIC ReadSerial/WriteSerial\r\n",
+    "stderr": ""
+  },
+  "controllers": {
+    "port": "COM13",
+    "exit_code": 0,
+    "stdout": "joystick1 | LLC Arduino Micro | SDL id 1\r\njoystick2 | LLC Arduino Micro | SDL id 2\r\njoystick3 | LLC Arduino Micro | SDL id 3\r\njoystick4 | LLC Arduino Micro | SDL id 4\r\nFixture slot 0 = joystick1\r\nFixture slot 1 = joystick2\r\nFixture slot 2 = joystick3\r\nFixture slot 3 = joystick4\r\nTemporal physical pulses: presses=13 releases=13\r\nReconnected joystick1 | SDL id 5\r\nReconnected joystick2 | SDL id 6\r\nReconnected joystick3 | SDL id 7\r\nReconnected joystick4 | SDL id 8\r\nPASS: 449 physical controller checks (four collections, widths, axes, hats, temporal counters, SendInput filtering, disconnect and stable reconnection)\r\n",
+    "stderr": ""
+  },
+  "rawhid_original": {
+    "transport": "external Bridge Win32 HID (not BASIC HID API)",
+    "reports": [
+      {
+        "index": 0,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 1,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 2,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 3,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 4,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 5,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 6,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 7,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 8,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 9,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 10,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 11,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 12,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 13,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 14,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 15,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 16,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 17,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 18,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 19,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 20,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 21,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 22,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 23,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 24,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 25,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 26,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 27,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 28,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 29,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 30,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 31,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 32,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 33,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 34,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 35,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 36,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 37,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 38,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 39,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 40,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 41,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 42,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 43,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 44,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 45,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 46,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 47,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 48,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 49,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 50,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 51,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 52,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 53,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 54,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 55,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 56,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 57,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 58,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 59,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 60,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 61,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 62,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      },
+      {
+        "index": 63,
+        "bytes_written": 65,
+        "bytes_read": 65,
+        "exact_match": true
+      }
+    ],
+    "empty_read": {
+      "schema": "legacy-hid/1",
+      "device_id": "pnp-4849445c5649445f32333431265049445f38303337264d495f30325c3926324436444236463026302630303030",
+      "session_id": "hid-20261113-165923790-2640-2414",
+      "operation_id": "op-2eb968d6e1b981b3f7d3ff21ce9effc02c3ab1b73d35aeac1e433e86ec04bcb7",
+      "operation": "read",
+      "state": "completed",
+      "outcome": "timed_out",
+      "ok": true,
+      "code": "io_timeout",
+      "win32_error": 0,
+      "complete": false,
+      "timed_out": true,
+      "io_issued": true,
+      "bytes_written_confirmed": 0,
+      "write_count_known": true,
+      "write_completion": "driver_acceptance",
+      "wire_delivery_confirmed": false,
+      "bytes_read": 0,
+      "report_id": null,
+      "report_buffer_bytes": 65,
+      "driver_bytes": 0,
+      "id_prefix_adjustment": 0,
+      "data_hex": "",
+      "data_base64": "",
+      "text_utf8": "",
+      "elapsed_ms": 62,
+      "capabilities": {
+        "usage_page": 65440,
+        "usage": 1,
+        "input_report_bytes": 65,
+        "output_report_bytes": 65,
+        "feature_report_bytes": 3,
+        "input_report_ids": [
+          0
+        ],
+        "output_report_ids": [
+          0
+        ],
+        "feature_report_ids": [
+          0
+        ],
+        "length_convention": "Windows buffer includes report ID byte"
+      },
+      "backend": "win32_hid",
+      "completed_at_utc": "2026-11-13T20:00:10.077Z",
+      "helper_running": true,
+      "status_url": "/v1/devices/hid/pnp-4849445c5649445f32333431265049445f38303337264d495f30325c3926324436444236463026302630303030/operations/op-2eb968d6e1b981b3f7d3ff21ce9effc02c3ab1b73d35aeac1e433e86ec04bcb7",
+      "sync_seconds": 5,
+      "sync_waited_ms": 86
+    },
+    "ok": true,
+    "report_count": 64,
+    "payload_bytes": 4096,
+    "all_byte_values": true,
+    "elapsed_ms": 22984.313,
+    "close": {
+      "schema": "legacy-hid/1",
+      "device_id": "pnp-4849445c5649445f32333431265049445f38303337264d495f30325c3926324436444236463026302630303030",
+      "session_id": "hid-20261113-165923790-2640-2414",
+      "operation_id": "op-461bef572dd987d5910cf788efc0d95189ae3a54cab4338e3c830560509591f5",
+      "operation": "close",
+      "state": "completed",
+      "outcome": "completed",
+      "ok": true,
+      "code": null,
+      "win32_error": 0,
+      "complete": true,
+      "timed_out": false,
+      "io_issued": false,
+      "bytes_written_confirmed": 0,
+      "write_count_known": true,
+      "write_completion": "driver_acceptance",
+      "wire_delivery_confirmed": false,
+      "bytes_read": 0,
+      "report_id": null,
+      "report_buffer_bytes": 0,
+      "driver_bytes": 0,
+      "id_prefix_adjustment": 0,
+      "data_hex": "",
+      "data_base64": "",
+      "text_utf8": "",
+      "elapsed_ms": 0,
+      "capabilities": {
+        "usage_page": 65440,
+        "usage": 1,
+        "input_report_bytes": 65,
+        "output_report_bytes": 65,
+        "feature_report_bytes": 3,
+        "input_report_ids": [
+          0
+        ],
+        "output_report_ids": [
+          0
+        ],
+        "feature_report_ids": [
+          0
+        ],
+        "length_convention": "Windows buffer includes report ID byte"
+      },
+      "backend": "win32_hid",
+      "completed_at_utc": "2026-11-13T20:00:33.218Z",
+      "helper_running": false,
+      "status_url": "/v1/devices/hid/pnp-4849445c5649445f32333431265049445f38303337264d495f30325c3926324436444236463026302630303030/operations/op-461bef572dd987d5910cf788efc0d95189ae3a54cab4338e3c830560509591f5",
+      "sync_seconds": 5,
+      "sync_waited_ms": 32
+    }
+  },
+  "rawhid_features": {
+    "transport": "direct Win32 HID, external test only",
+    "reports": [
+      {
+        "index": 0,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 1,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 2,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 3,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 4,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 5,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 6,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 7,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 8,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 9,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 10,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 11,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 12,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 13,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 14,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 15,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 16,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 17,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 18,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 19,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 20,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 21,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 22,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 23,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 24,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 25,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 26,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 27,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 28,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 29,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 30,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 31,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 32,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 33,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 34,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 35,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 36,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 37,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 38,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 39,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 40,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 41,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 42,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 43,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 44,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 45,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 46,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 47,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 48,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 49,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 50,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 51,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 52,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 53,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 54,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 55,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 56,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 57,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 58,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 59,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 60,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 61,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 62,
+        "exact_match": true,
+        "bytes_read": 65
+      },
+      {
+        "index": 63,
+        "exact_match": true,
+        "bytes_read": 65
+      }
+    ],
+    "features": [
+      {
+        "data_hex": "0000ff",
+        "exact_match": true
+      },
+      {
+        "data_hex": "00ff00",
+        "exact_match": true
+      },
+      {
+        "data_hex": "00a55a",
+        "exact_match": true
+      },
+      {
+        "data_hex": "000000",
+        "exact_match": true
+      }
+    ],
+    "drained_reports": 0,
+    "ok": true,
+    "report_count": 64,
+    "payload_bytes": 4096,
+    "elapsed_ms": 130.908
+  }
+}

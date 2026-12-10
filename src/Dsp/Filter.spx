@@ -1,0 +1,44 @@
+SPX/1
+Binary "dsp.dll"
+// Constantes dos nove algoritmos de Filter.
+Enum FilterMode
+Delta = 0
+Smooth = 1
+SmoothAngle = 2
+MovingAverage = 3
+Median = 4
+RateLimit = 5
+RejectSpike = 6
+Derivative = 7
+Integrate = 8
+End Enum
+// Filtro com instancia padrao e historico por instancia.
+Object Filter Default Create "dsp_filter_create" Destroy "dsp_filter_destroy"
+// Algoritmo do filtro (FilterMode.*). Alterar reinicia o historico.
+Property Get Mode() As Long Alias "dsp_filter_get_mode"
+Property Let Mode(ByVal Value As Long) Alias "dsp_filter_set_mode"
+// Fator de suavizacao por amostra, de 0 a 1.
+Property Get Factor() As Double Alias "dsp_filter_get_factor"
+Property Let Factor(ByVal Value As Double) Alias "dsp_filter_set_factor"
+// Janela de MovingAverage ou Median, de 1 a 4096 amostras.
+Property Get Window() As Long Alias "dsp_filter_get_window"
+Property Let Window(ByVal Value As Long) Alias "dsp_filter_set_window"
+// Limiar nao negativo de RejectSpike.
+Property Get Threshold() As Double Alias "dsp_filter_get_threshold"
+Property Let Threshold(ByVal Value As Double) Alias "dsp_filter_set_threshold"
+// Passo maximo nao negativo de RateLimit por atualizacao.
+Property Get MaxStep() As Double Alias "dsp_filter_get_maxstep"
+Property Let MaxStep(ByVal Value As Double) Alias "dsp_filter_set_maxstep"
+// Ultima saida filtrada (somente leitura).
+Property Get Value() As Double Alias "dsp_filter_get_value"
+// Ultima entrada processada (somente leitura).
+Property Get LastInput() As Double Alias "dsp_filter_get_lastinput"
+// Numero de atualizacoes bem-sucedidas desde o reset (somente leitura).
+Property Get Count() As Long Alias "dsp_filter_get_count"
+// True apos a primeira atualizacao bem-sucedida (somente leitura).
+Property Get Ready() As Boolean Alias "dsp_filter_get_ready"
+// Processa uma amostra e devolve a nova saida. Derivative e Integrate exigem DeltaMs explicito.
+Function Update(ByVal Sample As Double, Optional ByVal DeltaMs As Double = -1e308) As Double Alias "dsp_filter_update"
+// Limpa o historico mantendo a configuracao.
+Sub Reset() Alias "dsp_filter_reset"
+End Object

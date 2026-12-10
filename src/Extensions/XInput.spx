@@ -1,0 +1,75 @@
+SPX/1
+Binary "controllers.dll"
+StringCode UTF8
+Provider "xi_cycle" HostServices
+
+Enum XInputSubType
+    Unknown = 0
+    Gamepad = 1
+    Wheel = 2
+    ArcadeStick = 3
+    FlightStick = 4
+    DancePad = 5
+    Guitar = 6
+    GuitarAlternate = 7
+    DrumKit = 8
+    GuitarBass = 11
+    ArcadePad = 19
+End Enum
+Enum XInputBatteryType
+    Disconnected = 0
+    Wired = 1
+    Alkaline = 2
+    NiMH = 3
+    Unknown = 255
+End Enum
+Enum XInputBatteryLevel
+    Empty = 0
+    Low = 1
+    Medium = 2
+    Full = 3
+End Enum
+
+// Controles Xbox via XInput. A instância padrão começa no slot 1.
+Object XInput Default Create "xi_create" Destroy "xi_destroy"
+    Property Get Count() As Long Alias "xi_count"
+    Property Get Attached() As Boolean Alias "xi_attached"
+    Property Get Connected() As Boolean Alias "xi_connected"
+    Property Get Index() As Long Alias "xi_index"
+    Property Get Wireless() As Boolean Alias "xi_wireless"
+    Property Get SubType() As Long Alias "xi_subtype"
+    Property Get BatteryType() As Long Alias "xi_battery_type"
+    Property Get BatteryLevel() As Long Alias "xi_battery_level"
+    Property Get LastError() As String Alias "xi_last_error"
+    Property Get LeftStickX() As Double Alias "xi_left_stick_x"
+    Property Get LeftStickY() As Double Alias "xi_left_stick_y"
+    Property Get RightStickX() As Double Alias "xi_right_stick_x"
+    Property Get RightStickY() As Double Alias "xi_right_stick_y"
+    Property Get LeftTrigger() As Double Alias "xi_left_trigger"
+    Property Get RightTrigger() As Double Alias "xi_right_trigger"
+    Property Get A() As Boolean Alias "xi_a" Button "xi_a_key"
+    Property Get B() As Boolean Alias "xi_b" Button "xi_b_key"
+    Property Get X() As Boolean Alias "xi_x" Button "xi_x_key"
+    Property Get Y() As Boolean Alias "xi_y" Button "xi_y_key"
+    Property Get LeftShoulder() As Boolean Alias "xi_left_shoulder" Button "xi_left_shoulder_key"
+    Property Get RightShoulder() As Boolean Alias "xi_right_shoulder" Button "xi_right_shoulder_key"
+    Property Get LeftThumb() As Boolean Alias "xi_left_thumb" Button "xi_left_thumb_key"
+    Property Get RightThumb() As Boolean Alias "xi_right_thumb" Button "xi_right_thumb_key"
+    Property Get Up() As Boolean Alias "xi_up" Button "xi_up_key"
+    Property Get Down() As Boolean Alias "xi_down" Button "xi_down_key"
+    Property Get Left() As Boolean Alias "xi_left" Button "xi_left_key"
+    Property Get Right() As Boolean Alias "xi_right" Button "xi_right_key"
+    Property Get Start() As Boolean Alias "xi_start" Button "xi_start_key"
+    Property Get Back() As Boolean Alias "xi_back" Button "xi_back_key"
+    Property Get Guide() As Boolean Alias "xi_guide" Button "xi_guide_key"
+    Property Get LeftMotor() As Double Alias "xi_left_motor"
+    Property Let LeftMotor(ByVal Value As Double) Alias "xi_set_left_motor"
+    Property Get RightMotor() As Double Alias "xi_right_motor"
+    Property Let RightMotor(ByVal Value As Double) Alias "xi_set_right_motor"
+    Function DeviceConnected(ByVal Slot As Long) As Boolean Alias "xi_device_connected"
+    Function DeviceSubType(ByVal Slot As Long) As Long Alias "xi_device_subtype"
+    Function Attach(ByVal Slot As Long) As Boolean Alias "xi_attach"
+    Sub Detach() Alias "xi_detach"
+    Sub SetVibration(ByVal Left As Double, ByVal Right As Double) Alias "xi_vibrate"
+    Sub StopVibration() Alias "xi_stop_vibration"
+End Object

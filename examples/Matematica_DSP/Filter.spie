@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "#Library \"Filter.spx\"\n\nPublic EixoXSuave As New Filter\nPublic EixoYSuave As New Filter\nPublic EixoZSuave As New Filter\nEixoXSuave.Mode = FilterMode.Smooth\nEixoXSuave.Factor = 0.20\nEixoYSuave.Mode = FilterMode.Smooth\nEixoYSuave.Factor = 0.20\nEixoZSuave.Mode = FilterMode.Smooth\nEixoZSuave.Factor = 0.10\n",
+  "loop": "If Pressed(Keyboard.R) Then EixoXSuave.Reset()\nEixoXSuave.Update(Joystick.X)\nEixoYSuave.Update(Joystick.Y)\nEixoZSuave.Update(Joystick.Z)\n",
+  "functions": "",
+  "watch": ["EixoXSuave.LastInput", "EixoXSuave.Value", "EixoXSuave.Count", "EixoYSuave.Value", "EixoZSuave.Value"]
+}

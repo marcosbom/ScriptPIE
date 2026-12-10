@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public App As New Process\nPublic Observado As New Process\nPublic Encontrado As Long\nPublic BaseModulo As ULong\nPublic LarguraPonteiro As Long\nPublic MostrouSaida As Boolean\nApp.Executable = \"C:\\Windows\\System32\\notepad.exe\"\nApp.LaunchAccess = ProcessAccess.Control Or ProcessAccess.MemoryRead\nDebug.Print(\"I inicia o Bloco de Notas; F procura e lê base de módulo; K encerra por PID.\")\n",
+  "loop": "If Pressed(Keyboard.I) And Not App.Running Then\n    App.Start()\n    MostrouSaida = False\nEnd If\nIf Pressed(Keyboard.F) Then\n    Encontrado = Processes.Find(\"notepad\")\n    If Encontrado <> 0 Then\n        Observado.Close()\n        If Observado.Open(Encontrado, ProcessAccess.MemoryRead) Then\n            LarguraPonteiro = Observado.Memory.PointerSize\n            BaseModulo = Observado.Memory.ModuleBase()\n        End If\n    End If\nEnd If\nIf Pressed(Keyboard.K) And Encontrado <> 0 Then\n    Processes.Kill(Encontrado)\nEnd If\nIf App.Pid <> 0 And Not App.Running And Not MostrouSaida Then\n    Debug.Print(App.ExitCode)\n    MostrouSaida = True\nEnd If\n",
+  "functions": "",
+  "watch": ["App.Executable", "App.Pid", "App.Running", "App.ExitCode", "Encontrado", "Observado.Pid", "Observado.Running", "LarguraPonteiro", "BaseModulo"]
+}

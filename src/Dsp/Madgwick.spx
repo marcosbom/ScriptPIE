@@ -1,0 +1,30 @@
+SPX/1
+Binary "dsp.dll"
+// Fusao de 6 ou 9 eixos por descida de gradiente (Madgwick).
+Object Madgwick Default Create "dsp_madgwick_create" Destroy "dsp_fusion_destroy"
+// Ganho nao negativo da correcao por gradiente; padrao 0.2.
+Property Get Beta() As Double Alias "dsp_fusion_get_beta"
+Property Let Beta(ByVal Value As Double) Alias "dsp_fusion_set_beta"
+// Componente W do quaternion unitario (somente leitura).
+Property Get W() As Double Alias "dsp_fusion_get_w"
+// Componente X do quaternion unitario (somente leitura).
+Property Get X() As Double Alias "dsp_fusion_get_x"
+// Componente Y do quaternion unitario (somente leitura).
+Property Get Y() As Double Alias "dsp_fusion_get_y"
+// Componente Z do quaternion unitario (somente leitura).
+Property Get Z() As Double Alias "dsp_fusion_get_z"
+// Angulo Roll em radianos (somente leitura).
+Property Get Roll() As Double Alias "dsp_fusion_get_roll"
+// Angulo Pitch em radianos (somente leitura).
+Property Get Pitch() As Double Alias "dsp_fusion_get_pitch"
+// Angulo Yaw em radianos (somente leitura).
+Property Get Yaw() As Double Alias "dsp_fusion_get_yaw"
+// Quantidade de amostras aceitas com DeltaMs positivo (somente leitura).
+Property Get Count() As Long Alias "dsp_fusion_get_count"
+// True apos a primeira atualizacao com DeltaMs positivo (somente leitura).
+Property Get Ready() As Boolean Alias "dsp_fusion_get_ready"
+// Recebe 7 argumentos (IMU: Gx, Gy, Gz, Ax, Ay, Az, DeltaMs) ou 10 (MARG: + Mx, My, Mz, DeltaMs).
+Sub Update(ByVal Gx As Double, ByVal Gy As Double, ByVal Gz As Double, ByVal Ax As Double, ByVal Ay As Double, ByVal Az As Double, ByVal P7 As Double, Optional ByVal P8 As Double = -1e308, Optional ByVal P9 As Double = -1e308, Optional ByVal P10 As Double = -1e308) Alias "dsp_fusion_update"
+// Volta a orientacao identidade, limpa o historico e preserva os ganhos.
+Sub Reset() Alias "dsp_fusion_reset"
+End Object

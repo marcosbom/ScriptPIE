@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Modo As Byte = ModoControle.Automatico\nPublic OutroModo As Integer = ModoControle.Calibracao\nPublic Mascara As Long = Permissao.LerEGravar\n",
+  "loop": "// Compare o modo com um nome, como se comparasse com o número.\nDim Automatico As Boolean = Modo = ModoControle.Automatico\n",
+  "functions": "Enum ModoControle\n    Manual\n    Automatico = 10\n    Calibracao\nEnd Enum\n\nEnum Permissao\n    Ler = 0x01\n    Gravar = 0x02\n    LerEGravar = Ler Or Gravar\nEnd Enum\n",
+  "watch": ["Modo", "OutroModo", "Mascara", "Automatico"]
+}

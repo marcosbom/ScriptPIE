@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Funções globais BASIC; este exemplo não gera saídas.\nOption String Code ANSI\nStatic Original As String = \"  Sensor=42 T=23.5  \"\nStatic Limpa As String\nStatic Prefixo As String\nStatic Numero As String\nStatic Final As String\nStatic Posicao As Long\nStatic Ultima As Long\nStatic Comparacao As Long\nStatic Substituida As String\nStatic Maiuscula As String\nStatic Minuscula As String\nStatic Invertida As String\nStatic Barra As String\nStatic Euro As String\nStatic Codigo As Long\nStatic Caracteres As Long\nStatic Bytes As Long\nStatic Linha As String\n\nLimpa = Trim(Original)\nPrefixo = Left(Limpa, 6)\nNumero = Mid(Limpa, 8, 2)\nFinal = Right(Limpa, 4)\nPosicao = InStr(1, Limpa, \"sensor\", vbTextCompare)\nUltima = InStrRev(Limpa, \"=\")\nComparacao = StrComp(\"ação\", \"AÇÃO\", vbTextCompare)\nSubstituida = Replace(Limpa, \"Sensor\", \"Canal\")\nMaiuscula = UCase(\"ação\")\nMinuscula = LCase(Maiuscula)\nInvertida = StrReverse(\"abc\")\nBarra = String(4, \"-\")\nEuro = Chr(128)\nCodigo = Asc(Euro)\nCaracteres = Len(Maiuscula)\nBytes = LenB(Maiuscula)\nLinha = Numero & vbTab & Final & vbCrLf\n",
+  "functions": "// As funções BASIC retornam valores e não modificam Original.\n// UTF-8 usa caracteres completos; CP1252 usa um byte por caractere.\n",
+  "watch": ["Original", "Limpa", "Prefixo", "Numero", "Final", "Posicao", "Ultima", "Comparacao", "Substituida", "Maiuscula", "Minuscula", "Invertida", "Barra", "Euro", "Codigo", "Caracteres", "Bytes"]
+}

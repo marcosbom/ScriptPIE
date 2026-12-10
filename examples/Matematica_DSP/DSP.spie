@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "#Library \"Filter.spx\"\n#Library \"Mahony.spx\"\n#Library \"Madgwick.spx\"\n\nPublic Suave As New Filter\nSuave.Factor = 0.5\n",
+  "loop": "// Amostras sintéticas; nenhuma saída de dispositivo.\nDim Amostra As Double = (Double)(System.Cycle Mod 2) * 10\nDim Filtrado As Double = Suave.Update(Amostra)\nMahony.Update(0, 0, 1, 0, 0, 1, 10)\nMadgwick.Update(0, 0, 0, 0, 0, 1, 1, 0, 0, 10)\nDim Giro As Double = Degrees(Mahony.Yaw)\n",
+  "functions": "",
+  "watch": ["Amostra", "Filtrado", "Suave.Count", "Giro", "Mahony.Count", "Madgwick.Ready"]
+}

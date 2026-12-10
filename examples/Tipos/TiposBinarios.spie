@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Layout binário fixo; sem saídas físicas.\nSystem.FPS = 100\nStatic Original As Pacote\nStatic Copia As Pacote\nStatic Lista(1) As Pacote\nStatic Wire(16) As Byte\nStatic BigWire(16) As Byte\n\nOriginal.Tag = 170\nOriginal.Sequencia = 305419896\nOriginal.Valor = 1.5\nOriginal.Posicao.X = -2\nOriginal.Posicao.Y = 7\nOriginal.Dados(0) = 1\nOriginal.Dados(1) = 2\nOriginal.Dados(2) = 3\nOriginal.Dados(3) = 4\nWriteBytes(Original, Wire)\nWriteBytes(Original, BigWire, True)\nReadBytes(Wire, Copia)\nLista(0) = Original\nLista(1) = Copia\nLista(1).Posicao.Y = 99\n\nStatic Tamanho As Long = SizeOf(Pacote)\nStatic OffsetSequencia As Long = OffsetOf(Pacote, \"Sequencia\")\nStatic OffsetPosicao As Long = OffsetOf(Pacote, \"Posicao.X\")\nStatic BytesLista As Long = SizeOf(Lista)\nStatic BytesShort As Long = SizeOf(Short)\nStatic BytesInteger As Long = SizeOf(Integer)\nStatic BytesLong As Long = SizeOf(Long)\n",
+  "functions": "// Pack 1 é o padrão: nenhum padding interno ou final.\nType Ponto\n    X As Short\n    Y As Short\nEnd Type\n\nType Pacote\n    Tag As Byte\n    Sequencia As Integer\n    Valor As Float\n    Posicao As Ponto\n    Dados(3) As Byte\nEnd Type\n\n// Quando uma DLL exigir alinhamento, ele pode ser explícito.\nType Alinhado Pack 4\n    Tag As Byte\n    Valor As Integer\nEnd Type\n",
+  "watch": ["Tamanho", "OffsetSequencia", "OffsetPosicao", "BytesLista", "BytesShort", "BytesInteger", "BytesLong", "Original.Sequencia", "Copia.Sequencia", "Copia.Posicao.X", "Lista(0).Sequencia", "Lista(1).Posicao.Y", "Wire(0)", "Wire(1)", "Wire(2)", "BigWire(1)", "BigWire(2)"]
+}

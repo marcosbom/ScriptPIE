@@ -1,0 +1,26 @@
+SPX/1
+Binary "regex.dll"
+StringCode Unicode
+// Busca e validacao de padroes no dialeto Voodoo, com instancia padrao e As New.
+Object Regex Default Create "regex_create" Destroy "regex_destroy"
+// Texto alvo da instancia. Atribuir reinicia a busca.
+Property Get Text() As String Alias "regex_get_text"
+Property Let Text(ByVal Value As String) Alias "regex_set_text"
+// Ignora caixa ASCII A-Z. Alterar reinicia a busca.
+Property Get IgnoreCase() As Boolean Alias "regex_get_ignorecase"
+Property Let IgnoreCase(ByVal Value As Boolean) Alias "regex_set_ignorecase"
+// Posicao base 1 do ultimo resultado; zero apos falha (somente leitura).
+Property Get Index() As Long Alias "regex_get_index"
+// Comprimento em unidades do ultimo resultado (somente leitura).
+Property Get Length() As Long Alias "regex_get_length"
+// Trecho encontrado no ultimo resultado (somente leitura).
+Property Get Value() As String Alias "regex_get_value"
+// True se a ultima chamada Matches/Search encontrou ocorrencia (somente leitura).
+Property Get Success() As Boolean Alias "regex_get_success"
+// Confere o texto completo no dialeto Voodoo, sem alterar o cursor de Search.
+Function Matches(ByVal Pattern As String) As Boolean Alias "regex_matches"
+// Encontra a proxima ocorrencia sem sobreposicao; mudar o padrao reinicia.
+Function Search(ByVal Pattern As String) As Boolean Alias "regex_search"
+// Reinicia o cursor e limpa o resultado, preservando Text e IgnoreCase.
+Sub Reset() Alias "regex_reset"
+End Object

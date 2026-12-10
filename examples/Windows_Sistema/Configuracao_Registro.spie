@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Passos As Long\nPublic NomeControle As String\nDim Chave As String = \"HKCU\\Software\\ScriptPIE\\ExemploControle\"\nPassos = Registry.GetOrCreateDword(Chave, \"Passos\", 1024)\nNomeControle = Registry.GetOrCreateString(Chave, \"Nome\", \"Controle padrão\")\n",
+  "loop": "// A Inicialização consulta ou grava os padrões. Veja os valores no Watch.\n",
+  "functions": "",
+  "watch": ["Passos", "NomeControle"]
+}

@@ -1,0 +1,10 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "layoutVersion": 2,
+  "initialization": "",
+  "loop": "// Bases numericas e larguras visuais; sem saidas fisicas.\nConst VID As Long = 0x2341\nConst PID As Long = 0x8037\nStatic Mascara As Byte = 0b10100101\nStatic UmByte As Long = 0x01\nStatic UmDWORD As Long = 0x00000001\nStatic Palavra As Short = 0x7FFF\nStatic DWORD As Long = 0xFFFFFFFF\nStatic Exato As Long = 0x0020000000000001\nStatic Todos As Long = 0xFFFFFFFFFFFFFFFF\nStatic Minimo As Long = 0x8000000000000000\nStatic Binario64 As Long = 0b0000000000000000000000000000000000000000000000000000000000000001\nStatic BitAlto As Long = 0b1000000000000000000000000000000000000000000000000000000000000000\nStatic Ligados As Byte = (Byte)0xA0 Or (Byte)0b00000101\nIf System.Cycle = 0 Then\n    Debug.Print(\"VID=\" & (String)VID & \" PID=\" & (String)PID)\n    Debug.Print(\"Long exato: \" & (String)Exato)\n    Debug.Print(\"Todos os bits: \" & (String)Todos)\nEndIf\n",
+  "functions": "// Hex: grupos de 2/4/8/16 digitos. Binario: 8/16/32/64.\n// A IDE preenche ate o proximo grupo e nunca remove zeros existentes.\n// O grupo visual nao muda o tipo Long dos literais.\n// Para filtrar a placa: HID.Devices(0x2341, 0x8037).\n",
+  "watch": ["VID", "PID", "Mascara", "UmByte", "UmDWORD", "Palavra", "DWORD", "Exato", "Todos", "Minimo", "Binario64", "BitAlto", "Ligados"]
+}

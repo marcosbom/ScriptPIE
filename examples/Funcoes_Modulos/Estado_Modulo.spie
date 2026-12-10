@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Contadores.Total = 0\n",
+  "loop": "// O botão físico não é remapeado. Cada toque em A soma um.\nIf Pressed(Keyboard.A) Then Contadores.Somar()\n",
+  "functions": "// Regra auxiliar, visível somente neste fonte.\nPrivate Class Regra\nPublic:\n    Function Passo() As Long\n        Return 1\n    End Function\nEnd Class\n\nModule Contadores\n    Dim Interno As Long\n    Private Auxiliar As New Regra\n    Public Total As Long\n\n    // Atualiza os contadores a cada toque.\n    Sub Somar()\n        Interno = Interno + Auxiliar.Passo()\n        Total = Interno\n    End Sub\nEnd Module\n",
+  "watch": ["Contadores.Total"]
+}

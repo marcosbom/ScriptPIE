@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "split",
+      "exit_code": 0,
+      "stdout": "PASS: 20523 Split checks (oracle, default/independent objects, direct access, empty fields, multi-unit delimiters, ANSI/UTF-16 and scope/lifetime)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "editor_formatting",
+      "exit_code": 0,
+      "stdout": "PASS: 406 formatter/editor checks (tokens, declarations, scopes, Enter/arrows/mouse/focus, undo/redo, tabs, paste, read-only)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "ide_assistance",
+      "exit_code": 0,
+      "stdout": "PASS: 144 IDE assistance checks (triggers, scope/Type/arrays, predefined values, keyboard/Undo, no parentheses, hover delay and click help)\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "ide_smoke",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "report": "PASS: Split default/As New instances, nested sources and Token(N) independent of cursor; Regex Voodoo Matches/Search example, cursor/results/Watch/help and no Mode; String X(I) NUL loop, base-1 units, Len/LenB Watch and no String dot properties; HID Feature Get/Set help, Byte diagnostics and error recovery; HID session metadata Open/lengths/Close, error 52, binary buffer diagnostic and help; Hex/binary literals, exact 64-bit values, grouped current-line formatting on F5, Watch and numeric diagnostics; HID optional VID/PID filters, collection paths/metadata example, Watch, help and error 5 recovery; Generic serial enumeration example, metadata Watch, configuration help and error 52 recovery; Shift F8 over / Ctrl F8 out with depth and release guards; release-only F5 toggle, separate F8 step, F12 stop, hold/repeat cancellation; debugger F5/F8/F9/F12, first/next cycle, routine locals, Shift+F2, Ctrl+T, Ctrl+F/F3 and breakpoint persistence; Declare Win32 ACP/UTF-16 buffers, signed DWORD/pointers, LastDllError Watch and loader/Any errors; packed Type/Short/Integer32/Long64, nested fields, golden endian bytes and Watch; history filters example/channels, script FPS=100, DeltaTimer ms, Watch and errors 5/13; mathematics example/Round/Map/angles and errors 5/6/13; project UTF-8 roundtrip; temporal example/Every/clocks/Watch and property-reference errors; unlimited 1 ms floor; BASIC String functions/example, NLS, ANSI Watch and error 5 recovery/diagnostics; typed operators/casts/fixed widths example, Watch and errors 13/11; all snippets incl On Error with unique labels; errors/labels example, propagation/Resume/Err Watch, fatal code 1001; Select outputs/release; control-flow and Const/array examples; ByRef/ByVal arrays, Static, indexed Watch/metadata/ANSI; immutable Const/bounds diagnostics; ByRef/Optional calls; Static cycles; FPS 30/60/90/120 measured: 31.5/60.4/88.3/117.7; main/routine errors stop at exact tab/line; colon column/navigation; ANSI display/lengths and ANSI unrepresentable literal\n"
+    }
+  ],
+  "gui": {
+    "example": "examples/Split_Fontes.spie",
+    "isolated_session": "build/ui-split-preview-20261115.spie",
+    "pid": 6680,
+    "string_code": "Unicode",
+    "default_first": "fonte",
+    "first": "a;b",
+    "direct_second": "c;;",
+    "after_token": "a;b",
+    "count": 5,
+    "default_compare": 0,
+    "default_delimiter": " ",
+    "nested_success": false,
+    "stop_release_confirmed": true,
+    "capture": "/v1/captures/cycle-20261115-005031289-3267.jpg",
+    "preview_closed": true
+  }
+}

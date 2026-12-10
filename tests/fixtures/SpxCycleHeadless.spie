@@ -1,0 +1,7 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "initialization": "#Library \"SpxCyclePad.spx\"\nIf Not CyclePad.A Then Fail\nCyclePad.Stage(7)\n",
+  "loop": "If System.Cycle = 0 And CyclePad.Published <> 7 Then Fail\nIf System.Cycle = 1 And CyclePad.Published <> 15 Then Fail\nCyclePad.Stage(15)\n",
+  "functions": "Sub Fail()\n    Dim Zero As Long\n    Dim Failure As Long = 1 / Zero\nEnd Sub\n"
+}

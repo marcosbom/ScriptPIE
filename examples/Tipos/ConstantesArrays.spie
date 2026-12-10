@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Exemplo sem saídas de teclado/mouse. Observe o Watch.\nOption String Code ANSI\nConst Ultimo As Long = 3\nConst Rotulo As String = \"ação€\"\nStatic Valores(0 To Ultimo) As Long\nStatic Nomes(0) As String\nStatic i As Long\nStatic Soma As Long\nStatic Original As Long\nStatic ValorCopia As Long\nStatic Chamadas As Long\n\nFor i = LBound(Valores) To UBound(Valores)\n    Valores(i) = i + 1\nNext i\nSomarPrimeiro(Valores)\nValorCopia = AlterarCopia(Valores)\nOriginal = Valores(0)\nSoma = 0\nFor i = Valores.LowerBound To Valores.UpperBound\n    Soma = Soma + Valores(i)\nNext i\nNomes(0) = Rotulo\nChamadas = Contador()\n",
+  "functions": "// ByRef implícito: altera o array do chamador.\nSub SomarPrimeiro(itens() As Long)\n    Const Posicao As Long = 0\n    itens(Posicao)++\nEnd Sub\n\n// ByVal: copia os elementos e preserva os limites.\nFunction AlterarCopia(ByVal itens() As Long) As Long\n    itens(LBound(itens)) = 99\n    Return itens(LBound(itens))\nEnd Function\n\nFunction Contador() As Long\n    Static Estado(0) As Long\n    Estado(0)++\n    Return Estado(0)\nEnd Function\n",
+  "watch": ["Ultimo", "Valores", "Valores(0)", "Valores(Ultimo)", "Valores.Length", "LBound(Valores)", "UBound(Valores)", "Soma", "Original", "ValorCopia", "Chamadas", "Nomes(0)", "Len(Nomes(0))", "LenB(Nomes(0))"]
+}

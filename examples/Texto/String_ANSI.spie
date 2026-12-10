@@ -1,0 +1,16 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "",
+  "loop": "Option String Code ANSI\nStatic Texto As String = \"ação\" & vbNullChar & \"OK\"\nStatic Unidades As Long = Len(Texto)\nStatic Bytes As Long = LenB(Texto)\nStatic Trecho As String = Mid(Texto, 6, 2)\nStatic PosicaoNUL As Long = InStr(Texto, vbNullChar)\n// NUL interno conta no tamanho. O usuario decide recortar.\nStatic AteNUL As String = Left(Texto, PosicaoNUL - 1)\n",
+  "functions": "// Cabeçalho DWORD de bytes e terminador 00/0000.\n// ANSI: 7 unidades/7 bytes. Unicode: 7 unidades/14 bytes.\n",
+  "watch": [
+    "Texto",
+    "Unidades",
+    "Bytes",
+    "Trecho",
+    "PosicaoNUL",
+    "AteNUL"
+  ]
+}

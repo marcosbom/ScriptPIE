@@ -1,0 +1,20 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "initialization": "#Library \"Regex.spx\"\nOption String Code Unicode\nSystem.FPS = 100\nPublic FonteA As New Regex\nPublic FonteB As New Regex\n",
+  "loop": "Dim Primeiro As String\nDim Segundo As String\nDim OutraFonte As String\nDim FontePadrao As String\nFonteA.Text = \"A12 B34\"\nFonteB.Text = \"x7 y8\"\nRegex.Text = \"padrao 9\"\nFonteA.Search(\"#+\")\nPrimeiro = FonteA.Value\nFonteB.Search(\"#+\")\nOutraFonte = FonteB.Value\nRegex.Search(\"#+\")\nFontePadrao = Regex.Value\nFonteA.Matches(\"*\")\nFonteA.Search(\"#+\")\nSegundo = FonteA.Value\n",
+  "functions": "// Fontes A, B e Regex padrao possuem texto, resultados e cursores independentes.\n// Matches atualiza resultado sem alterar o cursor de Search.\n",
+  "watch": [
+    "Primeiro",
+    "Segundo",
+    "OutraFonte",
+    "FontePadrao",
+    "FonteA.Text",
+    "FonteA.Value",
+    "FonteA.Index",
+    "FonteB.Value",
+    "FonteB.Index",
+    "Regex.Value"
+  ]
+}

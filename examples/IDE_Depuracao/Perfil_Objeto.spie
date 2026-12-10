@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "#Library \"Profile.spx\"\n\nPublic Passos As Long = 1024\nPublic Ganho As Double = 1.25\nPublic Ativo As Boolean = True\nPublic NomeControle As String = \"Controle padrão\"\nPublic TotalSecoes As Long\nPublic Cfg As New Profile\n\nIf Files.AppPath <> \"\" Then\n    Cfg.AutoSave = False\n    Cfg.File = Files.AppPath & \"perfil-objeto.ini\"\n    Passos = Cfg.GetOrCreateLong(\"Controle\", \"Passos\", 1024)\n    Ganho = Cfg.GetOrCreateDouble(\"Controle\", \"Ganho\", 1.25)\n    Ativo = Cfg.GetOrCreateBoolean(\"Controle\", \"Ativo\", True)\n    NomeControle = Cfg.GetOrCreateString(\"Controle\", \"Nome\", \"Controle padrão\")\n    If Cfg.Dirty Then Cfg.Save()\n    TotalSecoes = Cfg.Sections().Length\n    Debug.Print(Cfg.File)\nEnd If\n",
+  "loop": "// Edite perfil-objeto.ini e reinicie ou chame Cfg.Reload().\n",
+  "functions": "",
+  "watch": ["Cfg.File", "Cfg.AutoSave", "Cfg.Dirty", "Passos", "Ganho", "Ativo", "NomeControle", "TotalSecoes"]
+}

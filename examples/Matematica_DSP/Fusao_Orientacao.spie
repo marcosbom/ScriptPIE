@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 120,
+  "initialization": "#Library \"Mahony.spx\"\n#Library \"Madgwick.spx\"\n\nPublic FiltroM As New Mahony\nPublic FiltroD As New Madgwick\nPublic Amostras As Long\nPublic YawMahony As Double\nPublic YawMadgwick As Double\nDebug.Print(\"Rotacao sintetica de 90 graus; R reinicia. Veja os angulos no Watch.\")\n",
+  "loop": "If Pressed(Keyboard.R) Then\n    FiltroM.Reset()\n    FiltroD.Reset()\n    Amostras = 0\nEnd If\nIf Amostras < 100 Then\n    Dim Velocidade As Double = PI / 2\n    FiltroM.Update(0, 0, Velocidade, 0, 0, 1, 10)\n    FiltroD.Update(0, 0, Velocidade, 0, 0, 1, 10)\n    Amostras++\nEnd If\nYawMahony = Degrees(FiltroM.Yaw)\nYawMadgwick = Degrees(FiltroD.Yaw)\n",
+  "functions": "",
+  "watch": ["Amostras", "YawMahony", "YawMadgwick", "FiltroM.W", "FiltroM.Z", "FiltroD.W", "FiltroD.Z"]
+}

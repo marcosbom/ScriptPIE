@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "// Exemplo de XInput físico (API nativa do Windows, slots 1..4).\n// A instância padrão XInput já nasce em Attach(1).\n// O eixo Y é padronizado com Joystick.Y e Mouse.Y (-1 = cima, +1 = baixo).\nPublic P2 As New XInput\nP2.Attach(2)\n",
+  "loop": "If XInput.Connected Then\n    // Gatilhos controlam diretamente os motores esquerdo e direito (0.0 a 1.0).\n    If Pressed(XInput.Back) Then\n        XInput.StopVibration()\n    ElseIf XInput.LeftTrigger > 0.05 Or XInput.RightTrigger > 0.05 Then\n        XInput.LeftMotor = XInput.LeftTrigger\n        XInput.RightMotor = XInput.RightTrigger\n    End If\n\n    If Pressed(XInput.A) Then Debug.Print(\"XInput #1: A pressionado\")\n    If Pressed(XInput.Start) Then Debug.Print(\"XInput #1: Start pressionado\")\nEnd If\n\nIf P2.Connected And Pressed(P2.A) Then\n    Debug.Print(\"XInput #2: A pressionado\")\nEnd If\n",
+  "functions": "",
+  "watch": ["XInput.Count", "XInput.Attached", "XInput.Connected", "XInput.Index", "XInput.SubType", "XInput.BatteryType", "XInput.BatteryLevel", "XInput.Wireless", "XInput.LeftStickX", "XInput.LeftStickY", "XInput.RightStickX", "XInput.RightStickY", "XInput.LeftTrigger", "XInput.RightTrigger", "XInput.A", "XInput.B", "XInput.X", "XInput.Y", "XInput.LeftMotor", "XInput.RightMotor", "P2.Connected"]
+}

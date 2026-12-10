@@ -1,0 +1,26 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 100,
+  "layoutVersion": 2,
+  "initialization": "",
+  "loop": "// Bancada externa DEVICE_TEST/1: Feature de 2 bytes de dados e ID zero.\n// Le o original, exercita Set/Get e restaura; nenhum protocolo e fixado na API.\nConst VID As Long = 0x2341\nConst PID As Long = 0x8037\nConst Capacidade As Long = 1024\nStatic Disp As New HID\nStatic Original(0 To Capacidade - 1) As Byte\nStatic TX(0 To Capacidade - 1) As Byte\nStatic RX(0 To Capacidade - 1) As Byte\nStatic Caminhos() As String\nStatic Candidato As String\nStatic Caminho As String\nStatic Indice As Long\nStatic FeatureBytes As Long\nStatic Originais As Long\nStatic Enviados As Long\nStatic Lidos As Long\nStatic Restaurados As Long\nStatic Confere As Boolean\nStatic Concluido As Boolean\nStatic Conectado As Boolean\nStatic ErroWindows As Long\nSystem.FPS = 100\nIf System.Cycle = 0 Then\n    Caminhos = Disp.Devices(VID, PID)\n    For Each Candidato In Caminhos\n        If Disp.UsagePage(Candidato) = 0xFFA0 And Disp.Usage(Candidato) = 0x01 Then Caminho = Candidato\n    Next Candidato\n    If Caminho <> \"\" Then\n        Disp.Open(Caminho)\n        FeatureBytes = Disp.FeatureReportLength\n        If FeatureBytes <> 3 Then\n            Debug.Print(\"Este exemplo espera a bancada com Feature de 3 bytes incluindo ID.\")\n            Disp.Close()\n        EndIf\n    Else\n        Debug.Print(\"Bancada nao encontrada; ajuste VID/PID/Usage e o protocolo do exemplo.\")\n    EndIf\nEndIf\nIf Disp.IsOpen Then\n    Conectado = Disp.Connected\n    ErroWindows = Disp.Error\n    If Conectado And Not Concluido Then\n        Original(0) = 0x00\n        Originais = Disp.GetFeature(Original())\n        TX(0) = 0x00\n        TX(1) = 0xA5\n        TX(2) = 0x5A\n        Enviados = Disp.SetFeature(TX())\n        RX(0) = 0x00\n        Lidos = Disp.GetFeature(RX())\n        Confere = Lidos = FeatureBytes And Enviados = FeatureBytes\n        For Indice = 0 To FeatureBytes - 1\n            If RX(Indice) <> TX(Indice) Then Confere = False\n        Next Indice\n        Restaurados = Disp.SetFeature(Original())\n        Concluido = True\n        Debug.Print(\"Feature confere: \" & (String)Confere)\n    EndIf\nEndIf\n",
+  "functions": "// GetFeature/SetFeature sao sincronos e independentes das filas Input/Output.\n// O byte zero seleciona Report ID; offsets sao fisicos desde LBound.\n// Este exemplo restaura os dois bytes Feature originais da bancada.\n// F12 fecha a conexao; Stop aguarda uma chamada nativa em andamento.\n",
+  "watch": [
+    "Disp",
+    "FeatureBytes",
+    "Originais",
+    "Enviados",
+    "Lidos",
+    "Restaurados",
+    "Confere",
+    "Concluido",
+    "Conectado",
+    "ErroWindows",
+    "RX(0)",
+    "RX(1)",
+    "RX(2)",
+    "Original(1)",
+    "Original(2)"
+  ]
+}

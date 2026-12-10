@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public PastaProjeto As String = Files.AppPath\nPublic PastaExecutavel As String = Files.LocalPath\nPublic Unidades() As String\nPublic Projetos() As String\nUnidades = Files.Drives()\nIf PastaProjeto <> \"\" Then Projetos = Files.Dir(PastaProjeto, \"*.spie\")\nFor Each Unidade As String In Unidades\n    Debug.Print(Unidade)\nNext Unidade\n",
+  "loop": "// A Inicialização listou as unidades e os .spie da pasta do projeto.\n",
+  "functions": "",
+  "watch": ["PastaProjeto", "PastaExecutavel", "Unidades.Length", "Unidades(0)", "Projetos.Length", "Projetos(0)"]
+}

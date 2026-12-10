@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public Janela As Long\nPublic Campo As Long\nPublic Botao As Long\nPublic StatusHwnd As Long\nPublic Quantidade As Long\nPublic Resultado As String\n",
+  "loop": "If Every(0.5) Then\n    Janela = Windows.Find(\"ScriptPIE Controls Fixture\")\n    Campo = 0\n    Botao = 0\n    StatusHwnd = 0\n    Quantidade = 0\n    If Janela <> 0 Then\n        Dim Itens() As Long\n        Itens = Controls.List(Janela)\n        Quantidade = Itens.Length\n        Campo = Controls.FindById(Janela, 101)\n        Botao = Controls.FindById(Janela, 102)\n        StatusHwnd = Controls.FindById(Janela, 103)\n    End If\nEnd If\nIf Pressed(Keyboard.I) Then\n    If Campo <> 0 And Botao <> 0 And StatusHwnd <> 0 Then\n        If Controls.SetText(Campo, \"Olá, ScriptPIE!\") Then\n            If Controls.Click(Botao) Then\n                Resultado = Controls.GetText(StatusHwnd)\n            End If\n        End If\n    End If\nEnd If\n",
+  "functions": "",
+  "watch": ["Janela", "Campo", "Botao", "Quantidade", "Resultado"]
+}

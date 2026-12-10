@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "Static dados() As Long\nStatic tabela(1 To 99) As Long\nStatic total As Long\ndados = Construir(4)\ntabela = TabelaFixa(10)\ntotal = 0\nFor Each valor As Long In dados\n    total = total + valor\nNext valor\n",
+  "functions": "Function Construir(ByVal N As Long) As Long()\n    ReDim Construir(0 To N)\n    Construir(0) = 1\n    // Leitura explícita do resultado, sem chamar Construir(0).\n    Construir(N) = (Construir)(0) + N\nEnd Function\n\nFunction TabelaFixa(ByVal N As Long) As Long(1 To 99)\n    TabelaFixa(1) = N\n    TabelaFixa(99) = N + 1\n    Exit Function\nEnd Function\n",
+  "watch": ["dados", "dados.Length", "dados(0)", "dados(4)", "tabela(1)", "tabela(99)", "total"]
+}

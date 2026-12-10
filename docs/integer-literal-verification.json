@@ -1,0 +1,32 @@
+[
+  {
+    "name": "integer_literals",
+    "exit_code": 0,
+    "stdout": "PASS: 155 integer literal checks (hex/binary, exact signed 64-bit patterns, constants, widths, padding and diagnostics)\r\n",
+    "stderr": ""
+  },
+  {
+    "name": "formatting",
+    "exit_code": 0,
+    "stdout": "PASS: 384 formatter/editor checks (tokens, declarations, scopes, Enter/arrows/mouse/focus, undo/redo, tabs, paste, read-only)\r\n",
+    "stderr": ""
+  },
+  {
+    "name": "assistance",
+    "exit_code": 0,
+    "stdout": "PASS: 111 IDE assistance checks (triggers, scope/Type/arrays, predefined values, keyboard/Undo, no parentheses, hover delay and click help)\r\n",
+    "stderr": ""
+  },
+  {
+    "name": "snippets",
+    "exit_code": 0,
+    "stdout": "PASS: 38 snippet checks (fields/mirrors, Tab/Shift-Tab/Esc, Undo, paste, formatting, context indentation and completion priority)\r\n",
+    "stderr": ""
+  },
+  {
+    "name": "physical_hid",
+    "exit_code": 0,
+    "stdout": "Present HID collections: 12\r\nArduino Micro | VID=9025 PID=32823 page=65440 usage=1 | \\\\?\\hid#vid_2341&pid_8037&mi_02#8&2cb480a5&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col01#8&449d2dc&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col02#8&449d2dc&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col03#8&449d2dc&0&0002#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nArduino Micro | VID=9025 PID=32823 page=1 usage=4 | \\\\?\\hid#vid_2341&pid_8037&mi_03&col04#8&449d2dc&0&0003#{4d1e55b2-f16f-11cf-88cb-001111000030}\r\nPASS: 81 Windows HID enumeration checks including physical BASIC filters\r\n",
+    "stderr": ""
+  }
+]

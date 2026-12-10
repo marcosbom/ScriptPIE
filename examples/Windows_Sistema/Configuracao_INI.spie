@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "#Library \"Profile.spx\"\n\nPublic Passos As Long = 1024\nPublic NomeControle As String = \"Controle padrão\"\nPublic PerfilIni As String\n\nIf Files.AppPath <> \"\" Then\n    PerfilIni = Files.AppPath & \"perfil-controle.ini\"\n    Profile.File = PerfilIni\n    Passos = (Long)Val(Trim(Profile.GetOrCreateString(\"Controle\", \"Passos\", \"1024\")))\n    NomeControle = Profile.GetOrCreateString(\"Controle\", \"Nome\", \"Controle padrão\")\n    Profile.Close()\n    Debug.Print(PerfilIni)\nEnd If\n",
+  "loop": "// Edite perfil-controle.ini e reinicie o script para reler as configurações.\n",
+  "functions": "",
+  "watch": ["PerfilIni", "Passos", "NomeControle"]
+}

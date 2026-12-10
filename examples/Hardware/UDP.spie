@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "Public U As New UDP\nPublic Sequencia As Integer\nUDP.LocalAddress = \"127.0.0.1\"\nUDP.Listener = True\nU.LocalAddress = \"127.0.0.1\"\nU.Listener = True\nU.TargetAddress = \"127.0.0.1\"\nU.TargetPort = UDP.BoundPort\n",
+  "loop": "Dim Enviado As Pacote\nDim Recebido As Pacote\nIf Every(1) Then\n    Sequencia++\n    Enviado.Seq = Sequencia\n    U.Send(Enviado)\nEnd If\nIf UDP.Available() > 0 Then\n    If UDP.Receive(Recebido) Then Debug.Print(Recebido.Seq)\nEnd If\n",
+  "functions": "Type Pacote Pack 1\n    Seq As Integer\nEnd Type\n",
+  "watch": ["UDP.BoundPort", "U.BoundPort", "UDP.LastSenderPort", "UDP.LastSize", "UDP.Dropped", "Sequencia"]
+}

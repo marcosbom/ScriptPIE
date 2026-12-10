@@ -1,0 +1,83 @@
+SPX/1
+Binary "profile.dll"
+StringCode UTF8
+
+// Leitura e gravacao atomica de arquivos de configuracao INI (CP1252 com CRLF).
+Object Profile Default Create "profile_create" Destroy "profile_destroy"
+    // Caminho absoluto do arquivo INI em CP1252 com CRLF. Atribuir carrega se existir; vazio limpa o estado.
+    Property Get File() As String Alias "profile_get_file"
+    Property Let File(ByVal Valor As String) Alias "profile_set_file"
+
+    // Quando True (padrao), alteracoes gravam imediatamente no disco de forma atomica. Com False, acumula em memoria ate Save.
+    Property Get AutoSave() As Boolean Alias "profile_get_auto_save"
+    Property Let AutoSave(ByVal Valor As Boolean) Alias "profile_set_auto_save"
+
+    // Indica alteracoes em memoria ainda nao salvas no disco. Somente leitura.
+    Property Get Dirty() As Boolean Alias "profile_get_dirty"
+
+    // Indica se o arquivo configurado em File existe no disco. Somente leitura.
+    Property Get Exists() As Boolean Alias "profile_get_exists"
+
+    // Recarrega o arquivo INI do disco, descartando alteracoes nao salvas. Retorna True se o arquivo existir.
+    Function Reload() As Boolean Alias "profile_reload"
+
+    // Grava atomicamente o conteudo atual em CP1252 com CRLF no caminho configurado em File.
+    Function Save() As Boolean Alias "profile_save"
+
+    // Limpa File, buffer em memoria e Dirty, preservando AutoSave.
+    Function Close() As Boolean Alias "profile_close"
+
+    // Le o texto exato da chave sem modificar o arquivo. Retorna Padrao se ausente.
+    Function GetString(ByVal Secao As String, ByVal Chave As String, Optional ByVal Padrao As String = "") As String Alias "profile_get_string"
+
+    // Le um inteiro Long de 64 bits da chave sem modificar o arquivo. Retorna Padrao se ausente.
+    Function GetLong(ByVal Secao As String, ByVal Chave As String, Optional ByVal Padrao As Long = 0) As Long Alias "profile_get_long"
+
+    // Le um numero Double com ponto decimal da chave sem modificar o arquivo. Retorna Padrao se ausente.
+    Function GetDouble(ByVal Secao As String, ByVal Chave As String, Optional ByVal Padrao As Double = 0.0) As Double Alias "profile_get_double"
+
+    // Le True/False ou 1/0 da chave sem modificar o arquivo. Retorna Padrao se ausente.
+    Function GetBoolean(ByVal Secao As String, ByVal Chave As String, Optional ByVal Padrao As Boolean = False) As Boolean Alias "profile_get_boolean"
+
+    // Le a chave existente (inclusive vazia) ou grava e retorna Padrao.
+    Function GetOrCreateString(ByVal Secao As String, ByVal Chave As String, ByVal Padrao As String) As String Alias "profile_get_or_create_string"
+
+    // Le o Long existente ou grava e retorna Padrao.
+    Function GetOrCreateLong(ByVal Secao As String, ByVal Chave As String, ByVal Padrao As Long) As Long Alias "profile_get_or_create_long"
+
+    // Le o Double existente ou grava e retorna Padrao.
+    Function GetOrCreateDouble(ByVal Secao As String, ByVal Chave As String, ByVal Padrao As Double) As Double Alias "profile_get_or_create_double"
+
+    // Le o Boolean existente ou grava e retorna Padrao.
+    Function GetOrCreateBoolean(ByVal Secao As String, ByVal Chave As String, ByVal Padrao As Boolean) As Boolean Alias "profile_get_or_create_boolean"
+
+    // Define o texto exato da chave. Com AutoSave=True grava atomicamente.
+    Function SetString(ByVal Secao As String, ByVal Chave As String, ByVal Valor As String) As Boolean Alias "profile_set_string"
+
+    // Define o valor Long da chave. Com AutoSave=True grava atomicamente.
+    Function SetLong(ByVal Secao As String, ByVal Chave As String, ByVal Valor As Long) As Boolean Alias "profile_set_long"
+
+    // Define o valor Double da chave usando ponto decimal. Com AutoSave=True grava atomicamente.
+    Function SetDouble(ByVal Secao As String, ByVal Chave As String, ByVal Valor As Double) As Boolean Alias "profile_set_double"
+
+    // Define o valor Boolean (True/False) da chave. Com AutoSave=True grava atomicamente.
+    Function SetBoolean(ByVal Secao As String, ByVal Chave As String, ByVal Valor As Boolean) As Boolean Alias "profile_set_boolean"
+
+    // Verifica se a secao existe no perfil carregado.
+    Function HasSection(ByVal Secao As String) As Boolean Alias "profile_has_section"
+
+    // Verifica se a chave existe na secao do perfil carregado.
+    Function HasKey(ByVal Secao As String, ByVal Chave As String) As Boolean Alias "profile_has_key"
+
+    // Retorna os nomes das secoes sem duplicatas, preservando a ordem original.
+    Function Sections() As String() Alias "profile_sections"
+
+    // Retorna os nomes das chaves da secao sem duplicatas, preservando a ordem original.
+    Function Keys(ByVal Secao As String) As String() Alias "profile_keys"
+
+    // Remove todas as ocorrencias da chave na secao. Retorna True se removeu alguma.
+    Function DeleteKey(ByVal Secao As String, ByVal Chave As String) As Boolean Alias "profile_delete_key"
+
+    // Remove a secao e suas chaves. Retorna True se removeu alguma.
+    Function DeleteSection(ByVal Secao As String) As Boolean Alias "profile_delete_section"
+End Object

@@ -1,0 +1,10 @@
+SPX/1
+Binary "OrdenacaoBench.dll"
+Sub OrdenarSPX(ByVal Quantidade As Long) Alias "bench_sort"
+Sub OrdenarBufferSPX(ByRef Dados() As Long, ByVal Quantidade As Long) Alias "bench_sort_byref"
+Sub EscreverSPX(ByVal Indice As Long, ByVal Valor As Long) Alias "bench_put"
+Function LerSPX(ByVal Indice As Long) As Long Alias "bench_get"
+Object FiltroBench Create "bench_smooth_create" Destroy "bench_smooth_destroy"
+Function Update(ByVal Amostra As Double) As Double Alias "bench_smooth_update"
+Sub UpdateLote(ByRef Entrada() As Double, ByRef Saida() As Double, ByVal Quantidade As Long) Alias "bench_smooth_batch"
+End Object

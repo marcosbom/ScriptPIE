@@ -1,0 +1,15 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "// Bloqueia apenas as teclas fisicas A e B para o Windows.\n// O ScriptPIE continua lendo Keyboard.A e Keyboard.B via Raw Input,\n// e as saidas virtuais enviadas pelo proprio ScriptPIE nao sao bloqueadas.\n// F12 (e Ctrl+Alt+F12) nunca sao bloqueados.\n\nKeyboard.Block(\"A, B\")\nDebug.Print(\"Bloqueio ativo: \" & Keyboard.BlockedKeys)\n",
+  "loop": "// Troca A <-> B sem vazar a tecla original para o editor ou jogo!\n// Teste em um Bloco de Notas: apertar A digita apenas B; apertar B digita apenas A.\nKeyboard.B = Keyboard.A\nKeyboard.A = Keyboard.B\n\n// Exemplo dinamico: F10 alterna bloqueio da barra de espaco\nIf Pressed(Keyboard.F10) Then\n    If Keyboard.IsBlocked(\"Space\") Then\n        Keyboard.Unblock(\"Space\")\n    Else\n        Keyboard.Block(\"Space\")\n    End If\n    Debug.Print(\"Teclas bloqueadas: \" & Keyboard.BlockedKeys)\nEnd If\n",
+  "functions": "",
+  "watch": [
+    "Keyboard.BlockedKeys",
+    "Keyboard.A",
+    "Keyboard.B",
+    "Output.Keyboard.A",
+    "Output.Keyboard.B"
+  ]
+}
