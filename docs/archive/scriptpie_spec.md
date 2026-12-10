@@ -1,11 +1,13 @@
-# ScriptPIE — Especificação funcional e técnica
+# ScriptPIE — Especificação funcional e técnica (histórica)
+
+> Documento histórico da concepção inicial. Não representa o contrato atual da linguagem.
 
 > **Versão:** 0.1 — documento inicial para implementação  
 > **Estado:** decisões consolidadas a partir das conversas; os itens marcados **[PROPOSTA]** ou **[EM ABERTO]** não são decisões fechadas.  
 > **Nome:** ScriptPIE é um nome de trabalho.  
 > **Referência visual:** `scriptpie_ide_mockup.png` (mockup ilustrativo, não é captura de um aplicativo funcional).
 
-![Mockup conceitual da IDE ScriptPIE](scriptpie_ide_mockup.png)
+*O mockup original não acompanha este repositório.*
 
 ## 1. Visão do produto
 

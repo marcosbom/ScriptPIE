@@ -4,3 +4,17 @@ dist/
 data/
 smoke-result.txt
 *.user
+
+__pycache__/
+*.py[cod]
+.vs/
+.idea/
+CMakeUserPresets.json
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+/BasAffinity.bas
+/BasDebugger.bas
+/BasHOTD3.bas
