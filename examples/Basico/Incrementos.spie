@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Observe as variáveis no Watch enquanto segura as setas.\nStatic ciclos as long\nStatic contador as long = 10\nStatic passos as double = 0.5\n\nciclos++\n\nif Keyboard.Up then Inc contador\nif Keyboard.Down then Dec contador\nif Keyboard.Right then passos++\nif Keyboard.Left then passos--\n",
+  "functions": "// Exemplo de incremento/decremento no Loop Principal.\n",
+  "watch": ["ciclos", "contador", "passos", "Keyboard.Up", "Keyboard.Down", "Keyboard.Right", "Keyboard.Left"]
+}

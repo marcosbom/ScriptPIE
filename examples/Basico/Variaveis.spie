@@ -1,0 +1,9 @@
+{
+  "format": "ScriptPIE",
+  "version": 3,
+  "fps": 60,
+  "initialization": "",
+  "loop": "// Static inicializa uma vez; os valores persistem entre ciclos.\nStatic ciclos as long\nStatic i as long\nStatic soma as long\nStatic caractere as long = 'A'\n\nciclos = ciclos + 1\nsoma = 0\nfor i = 0 to 15\n    soma = soma + i\nnext i\n",
+  "functions": "// Declare Sub e Function nesta aba.\n",
+  "watch": ["ciclos", "i", "soma", "caractere", "System.Elapsed"]
+}

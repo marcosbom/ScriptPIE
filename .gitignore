@@ -1,0 +1,13 @@
+.deps/
+build/
+dist/
+data/
+smoke-result.txt
+*.user
+
+__pycache__/
+*.py[cod]
+.vs/
+CMakeUserPresets.json
+.env
+.env.local
